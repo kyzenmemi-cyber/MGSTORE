@@ -160,7 +160,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* scroll reveal: fade in and pop up */
 .rv{opacity:0;transform:translateY(22px) scale(.96);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.card.rv{transition:opacity .55s ease var(--d,0s),transform .55s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+@media (prefers-reduced-motion:reduce){.rv,.card.rv{opacity:1;transform:none;transition:none}}
 /* card press and hover: the picture lifts and gets a soft shadow */
 /* filter and sort buttons */
 .filters{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 24px}
@@ -2627,7 +2628,7 @@ h1,h2,h3{font-family:var(--display)}
 
   var cacheHit=sb?store.get(CK,null):null;
   if(cacheHit&&Array.isArray(cacheHit.rows)&&Date.now()-cacheHit.t<CTTL){CROWS=cacheHit.rows;(cacheHit.del||[]).forEach(function(id){DELETED[id]=1});applyCatalog(cacheHit.rows);STOCK=cacheHit.stock||{};GRID_LOADING=false}
-  var RVIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');RVIO.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
+  var RVIO=window.IntersectionObserver?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){var t=en.target;t.classList.add('in');RVIO.unobserve(t);if(t.classList.contains('card'))setTimeout(function(){t.classList.remove('rv','in')},1100)}})},{threshold:.08,rootMargin:'0px 0px -4% 0px'}):null;
   function reveal(sel){$$(sel).forEach(function(el,i){
     if(el.classList.contains('rv')) return;
     el.classList.add('rv'); el.style.setProperty('--d',((i%2)*.09)+'s');
