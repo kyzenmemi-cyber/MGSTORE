@@ -452,7 +452,7 @@ body.fopen .fdr{transform:none}
 .fapply{flex:1;background:var(--fg);color:var(--bg)}
 .tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .tb-btn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
-@media (max-width:560px){.tb-main{flex-wrap:wrap}.tb-main select{flex:1}.sbox{flex-basis:100%}}
+@media (max-width:560px){.tb-btn{padding:0 14px}.tb-btn .fl{display:none}.tb-btn .fn{position:absolute;top:-6px;right:-6px}}
 .rvw{margin:34px 0 0}
 .rv-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 12px}
 .rv-h h2{margin:0;font-size:clamp(20px,4vw,26px);font-weight:800}
@@ -715,7 +715,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
             <input id="q" type="search" placeholder="Бараа хайх… (чихэвч, powerbank, сэнс)" autocomplete="off" enterkeyhint="search" aria-label="Бараа хайх" aria-controls="sug">
             <button class="sx" type="button" id="qx" aria-label="Арилгах">×</button>
             <div class="sug" id="sug" role="listbox"></div></div>
-          <button class="tb-btn" type="button" id="advBtn" data-fopen="1" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Шүүлтүүр<span class="fn" id="fn"></span></button>
+          <button class="tb-btn" type="button" id="advBtn" data-fopen="1" aria-haspopup="dialog" aria-label="Шүүлтүүр"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="fl">Шүүлтүүр</span><span class="fn" id="fn"></span></button>
         </div>
       </div>
       <div class="apills" id="apills"></div>
