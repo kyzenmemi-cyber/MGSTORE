@@ -863,6 +863,8 @@ h1,h2,h3{font-family:var(--display)}
 .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 /* profile + orders redesign */
 .p-grid{grid-template-columns:320px minmax(0,1fr);gap:28px}
+.fav-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:20px}
+@media (min-width:1100px){.fav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .p-card{border:0;background:var(--block);border-radius:24px;padding:26px;gap:18px;position:sticky;top:90px}
 .p-card .av-row{flex-direction:column;align-items:flex-start;gap:14px}
 .p-card .av{width:92px;height:92px;font-size:34px;background:var(--bg);border:0;box-shadow:0 0 0 1px var(--line)}
@@ -1006,6 +1008,11 @@ h1,h2,h3{font-family:var(--display)}
             <span class="mono mute" id="orderCount"></span>
           </div>
           <div class="orders" id="orders"></div>
+          <div class="section-head" id="favHead" style="padding-bottom:16px">
+            <h2>Миний дуртай</h2>
+            <span class="mono mute" id="favCount"></span>
+          </div>
+          <div class="grid fav-grid" id="favGrid"></div>
         </div>
       </div>
     </div>
@@ -1135,6 +1142,7 @@ h1,h2,h3{font-family:var(--display)}
       <a class="menu-row" href="#shop" data-go="shop">Дэлгүүр</a>
       <a class="menu-row" href="#info" data-go="info">Хүргэлт</a>
       <a class="menu-row" href="#payment">Төлбөр</a>
+      <a class="menu-row" href="#profile">Миний дуртай <span class="count-pill" id="menuFav" hidden>0</span></a>
       <a class="menu-row" href="#help">Тусламж</a>
     </div>
     <div class="menu-sec"><div class="mono mute">Тохиргоо</div>
@@ -1363,7 +1371,7 @@ h1,h2,h3{font-family:var(--display)}
   var CATS_ORDER=['Powerbank','Чихэвч','Сэнс','Салаалагч','Хуруувч','PC сет','Гар дулаацуулагч','Нүдний шил','Микрофон'];
   var FILTER='Бүгд', SORT='', WISHCAT='♥ Хадгалсан', WISH=(function(){var w=store.get('mg_wish',[]);return Array.isArray(w)?w:[]})();
   function isWish(id){return WISH.indexOf(id)>=0}
-  function toggleWish(id){var i=WISH.indexOf(id);if(i>=0)WISH.splice(i,1);else WISH.push(id);store.set('mg_wish',WISH);toast(i>=0?'Хадгалснаас хасагдлаа':'Хадгалагдлаа ♥');renderGrid()}
+  function toggleWish(id){var i=WISH.indexOf(id);if(i>=0)WISH.splice(i,1);else WISH.push(id);store.set('mg_wish',WISH);toast(i>=0?'Хадгалснаас хасагдлаа':'Хадгалагдлаа ♥');renderGrid();renderFav()}
   var SVG_HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.7 7.700 3.700 4.500 7 4.500c2 0 3.400 1.100 5 3 1.600-1.900 3-3 5-3 3.300 0 5.300 3.200 4.200 6.600-1.700 4.800-9.200 9.400-9.200 9.400z"/></svg>',
       SVG_BASKET='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18l-1.800 10H4.800zM8 9l3-5M16 9l-3-5"/></svg>';
   function catsNow(){var seen={};PRODUCTS.forEach(function(p){seen[p.cat||'Бусад']=1});var out=CATS_ORDER.filter(function(c){return seen[c]});Object.keys(seen).forEach(function(c){if(out.indexOf(c)<0)out.push(c)});return out}
@@ -1387,7 +1395,7 @@ h1,h2,h3{font-family:var(--display)}
   function renderFilters(){
     var cats=['Бүгд'].concat(catsNow()); var nw=PRODUCTS.filter(function(p){return isWish(p.id)}).length; if(cats.indexOf(FILTER)<0&&FILTER!==WISHCAT) FILTER='Бүгд';
     var chip=function(attr,val,label,on){return '<button class="chip" type="button" '+attr+'="'+esc(val)+'" aria-pressed="'+on+'">'+label+'</button>'};
-    $('#fdrCats').innerHTML=cats.map(function(c){return chip('data-cat',c,esc(c),c===FILTER)}).join('')+chip('data-cat',FILTER===WISHCAT?'Бүгд':WISHCAT,SVG_HEART+'Миний дуртай'+(nw?' ('+nw+')':''),FILTER===WISHCAT).replace('class="chip"','class="chip favbtn"');
+    $('#fdrCats').innerHTML=cats.map(function(c){return chip('data-cat',c,esc(c),c===FILTER)}).join('');
     $('#fdrSort').innerHTML=SORTS.map(function(x){return chip('data-sortv',x[0],x[1],SORT===x[0])}).join('');
     var pills=[];
     if(FILTER!=='Бүгд')pills.push(['data-cat="Бүгд"',FILTER]);
@@ -1610,6 +1618,7 @@ h1,h2,h3{font-family:var(--display)}
   function recentList(skip){return RECENT.map(byId).filter(function(p){return p&&p.id!==skip})}
   function recentSec(skip){var l=recentList(skip).slice(0,8);return l.length?'<section class="rvw"><div class="rv-h"><h2>Саяхан үзсэн</h2></div><div class="hrow">'+l.map(cardHtml).join('')+'</div></section>':''}
   function renderExtras(){
+    renderFav();
     calcBadges();
     // flash sale strip: discounted products with a running countdown
     var fl=PRODUCTS.filter(function(p){return p.ends&&p.old>p.price&&p.ends>Date.now()&&!soldOut(p.id)}).sort(function(a,b){return a.ends-b.ends}), f=$('#flash');
@@ -2151,7 +2160,15 @@ h1,h2,h3{font-family:var(--display)}
       '</article>';
     }).join('') : '<div class="oc-empty"><b>Захиалга алга</b><span>Захиалга өгсний дараа энд харагдана.</span><a class="btn" href="#home" data-go="shop">Дэлгүүр хэсэх</a></div>';
   }
+  function renderFav(){
+    var l=PRODUCTS.filter(function(p){return isWish(p.id)}),g=$('#favGrid');
+    var mf=$('#menuFav');if(mf){mf.textContent=l.length;mf.hidden=!l.length}
+    if(!g)return;
+    $('#favCount').textContent=l.length?l.length+' бараа':'';
+    g.innerHTML=l.length?l.map(cardHtml).join(''):'<div class="oc-empty" style="grid-column:1/-1"><b>Дуртай бараа алга</b><span>Барааны зураг дээрх ♡ дээр дарж хадгална уу.</span><a class="btn" href="#home" data-go="shop">Дэлгүүр хэсэх</a></div>';
+  }
   function renderProfile(){
+    renderFav();
     renderNotifyUI(); renderAvatar(); $('#pName').textContent=user.name; $('#pEmail').textContent=user.email; $('#pSince').textContent=fdate(user.since||Date.now());
     $('#orderCount').textContent='';
     var oc=sb?store.get('mg_oc_'+user.id,null):null;
