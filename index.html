@@ -861,6 +861,56 @@ h1,h2,h3{font-family:var(--display)}
 .tabs{border-bottom:0;gap:8px;flex-wrap:wrap}
 .tabs button{border:1px solid var(--line);border-radius:999px;padding:8px 16px;margin:0;font-weight:500}
 .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+/* profile + orders redesign */
+.p-grid{grid-template-columns:320px minmax(0,1fr);gap:28px}
+.p-card{border:0;background:var(--block);border-radius:24px;padding:26px;gap:18px;position:sticky;top:90px}
+.p-card .av-row{flex-direction:column;align-items:flex-start;gap:14px}
+.p-card .av{width:92px;height:92px;font-size:34px;background:var(--bg);border:0;box-shadow:0 0 0 1px var(--line)}
+.p-card .av-actions{flex-direction:row;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.p-card .av-actions .btn{padding:9px 16px;font-size:13px}
+.p-card dl{gap:0;border-top:1px solid var(--line)}
+.p-card dl>div{padding:13px 0;border-bottom:1px solid var(--line)}
+.p-card dt{font-family:var(--display);font-size:12px;letter-spacing:.02em;text-transform:none}
+.p-card dd{font-weight:600;font-size:15px}
+.pstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}
+.pstats>div{background:var(--block);border-radius:18px;padding:16px 18px}
+.pstats b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.pstats span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px}
+.orders{border-top:0;display:grid;gap:14px}
+.oc{border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:16px;background:var(--bg);transition:box-shadow .25s var(--ease)}
+.oc:hover{box-shadow:0 18px 40px -26px rgba(0,0,0,.35)}
+.oc-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.oc-id{font-weight:700;font-size:16px;letter-spacing:-.01em;margin-right:10px}
+.oc-date{color:var(--mute);font-size:13px}
+.oc-pill{padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e;white-space:nowrap}
+.oc.st-Shipped .oc-pill{background:#dbeafe;color:#1e40af}
+.oc.st-Delivered .oc-pill{background:#dcfce7;color:#166534}
+.oc-body{display:flex;align-items:center;gap:14px}
+.oc-ths{display:flex;flex:none}
+.oc-th{width:52px;height:52px;border-radius:14px;background:var(--block);border:2px solid var(--bg);margin-left:-14px;display:grid;place-items:center;overflow:hidden;font-style:normal;font-weight:700;color:var(--mute)}
+.oc-th:first-child{margin-left:0}
+.oc-th img{width:80%;height:80%;object-fit:contain;mix-blend-mode:multiply}
+.oc-th.more{font-size:13px}
+.oc-sum{min-width:0;flex:1;display:grid;gap:2px}
+.oc-sum b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc-sum span{font-size:13px;color:var(--mute)}
+.oc-tot{font-weight:700;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.oc-eta{display:flex;align-items:center;gap:14px;background:var(--block);border-radius:16px;padding:14px 16px}
+.oc-eta svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.oc-eta b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.oc-eta span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.oc .ot{margin:0}
+.oc .ot>div.cur{font-weight:700}
+.oc .ot>div.cur::before{box-shadow:0 0 0 4px color-mix(in srgb,var(--fg) 14%,transparent)}
+.oc-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.oc-act .btn{padding:11px 18px;font-size:14px;flex:1}
+.oc-more{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute);padding:8px 4px;text-decoration:underline;text-underline-offset:4px}
+.oc .detail{border-top:1px dashed var(--line);padding:16px 0 0}
+.oc-empty{display:grid;justify-items:center;gap:8px;text-align:center;padding:48px 20px;border:1px dashed var(--silver);border-radius:22px}
+.oc-empty b{font-size:18px}.oc-empty span{color:var(--mute);margin-bottom:10px}
+@media (max-width:960px){.p-grid{grid-template-columns:1fr}.p-card{position:static}}
+@media (max-width:520px){.oc{padding:16px;border-radius:20px}.oc-body{flex-wrap:wrap}.oc-tot{margin-left:auto}.pstats b{font-size:24px}}
+.profile h1{font-family:var(--display);text-transform:none;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:6px 0 24px}
 /* footer */
 .site-foot{border-top:1px solid var(--line);margin-top:20px}
 </style>
@@ -950,6 +1000,7 @@ h1,h2,h3{font-family:var(--display)}
           <button class="btn ghost block" type="button" id="signOut">Гарах</button>
         </div>
         <div>
+          <div class="pstats" id="pStats"></div>
           <div class="section-head" style="padding-top:0">
             <h2>Миний захиалгууд</h2>
             <span class="mono mute" id="orderCount"></span>
@@ -2074,19 +2125,31 @@ h1,h2,h3{font-family:var(--display)}
   function p2(n){return String(n).padStart(2,'0')}
   function fdate(t){var d=new Date(t);return d.getFullYear()+'.'+p2(d.getMonth()+1)+'.'+p2(d.getDate())}
   function fdt(t){var d=new Date(t);return fdate(t)+' '+p2(d.getHours())+':'+p2(d.getMinutes())}
+  function thumbFor(name){var n=String(name||'').toLowerCase(),b=null;PRODUCTS.forEach(function(p){if(!b&&n.indexOf(String(p.name).toLowerCase())===0)b=p});return b&&b.img?'<img src="'+esc(b.img)+'" alt="" loading="lazy">':'<span>'+esc(String(name||'?').trim().charAt(0).toUpperCase())+'</span>'}
+  function etaInfo(o){
+    if(o.status==='Delivered')return {big:'Хүргэгдсэн',sub:'Баярлалаа, дахин захиалаарай'};
+    if(o.status==='Shipped'){var h=Math.ceil((o.date+48*36e5-Date.now())/36e5);if(h<=0)return {big:'Удахгүй',sub:'Таны бараа замдаа яваа'};return {big:h<=24?h+' цаг':Math.ceil(h/24)+' хоног',sub:'Хүргэгдэх ойролцоо хугацаа'}}
+    return {big:'12–24 цаг',sub:'Төлбөр баталгаажсанаас хойш хүргэнэ'};
+  }
+  var IC_TRUCK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h11v10H2zM13 9h4l3 3v4h-7M6 19a1.700 1.700 0 1 0 0-.1M17 19a1.700 1.700 0 1 0 0-.1"/></svg>';
   function renderOrders(){
     var list=lastOrders;
     $('#orderCount').textContent=list.length+' захиалга';
+    var ps=$('#pStats');if(ps){var act=list.filter(function(o){return o.status!=='Delivered'}).length,dn=list.filter(function(o){return o.status==='Delivered'}).length;
+      ps.innerHTML='<div><b>'+list.length+'</b><span>Нийт захиалга</span></div><div><b>'+act+'</b><span>Замд яваа</span></div><div><b>'+dn+'</b><span>Хүргэгдсэн</span></div>'}
     $('#orders').innerHTML = list.length ? list.map(function(o){
-      var open=openOrder===o.id, step=STEPS.indexOf(o.status);
-      return '<div class="order"><button type="button" data-order="'+esc(o.id)+'" aria-expanded="'+open+'">'+
-        '<span class="oid">'+esc(o.id)+'</span><span class="odate mute">'+fdate(o.date)+(o.sample?'<span class="tag mono">Жишээ</span>':'')+'</span>'+
-        '<span class="pill'+(o.status==='Delivered'?' fill':'')+'">'+st(o.status)+'</span><span class="mono">'+fmt(o.total)+'</span></button>'+
-        (o.status==='Shipped'?'<div style="padding:0 0 18px"><button class="btn" type="button" data-recv="'+esc(o.id)+'">Би захиалгаа хүлээн авлаа</button></div>':'')+
-        (open?'<div class="detail"><div class="ot" role="list" aria-label="Захиалгын төлөв">'+STEPS.map(function(s,i){return '<div role="listitem" class="'+(i<=step?'on':'')+'">'+st(s)+'</div>'}).join('')+'</div>'+
-        '<div class="items">'+itemRows(o.items)+'</div><p style="margin:10px 0 0"><button class="link" type="button" data-rcpt="'+esc(o.id)+'">Баримт харах / хэвлэх</button></p>'+(o.status==='Processing'&&!o.sample?'<p class="fine" style="margin:0">'+(o.proofAt?'Гүйлгээний мэдээлэл хүлээн авлаа ('+fdt(o.proofAt)+'). Бид шалгаж баталгаажуулна.':'Таны '+fmt(o.total)+' шилжүүлгийг хүлээж байна. <button class="link" type="button" data-pay-open="'+esc(o.id)+'">Гүйлгээний мэдээлэл илгээх</button>')+'</p>':'')+'</div>':'')+
-      '</div>';
-    }).join('') : '<div class="empty" style="text-align:left">Захиалга одоогоор алга. Захиалга өгсний дараа энд харагдана.</div>';
+      var open=openOrder===o.id, step=STEPS.indexOf(o.status), its=Array.isArray(o.items)?o.items:[], eta=etaInfo(o);
+      var th=its.slice(0,4).map(function(i){return '<i class="oc-th">'+thumbFor(i.name)+'</i>'}).join('')+(its.length>4?'<i class="oc-th more">+'+(its.length-4)+'</i>':'');
+      return '<article class="oc st-'+esc(o.status)+'">'+
+        '<div class="oc-h"><div><span class="oc-id">'+esc(o.id)+'</span><span class="oc-date">'+fdate(o.date)+(o.sample?'<span class="tag mono">Жишээ</span>':'')+'</span></div><span class="oc-pill">'+st(o.status)+'</span></div>'+
+        '<div class="oc-body"><div class="oc-ths">'+th+'</div><div class="oc-sum"><b>'+esc(its.length?its[0].name:'')+(its.length>1?' +'+(its.length-1):'')+'</b><span>'+its.reduce(function(a,i){return a+(Number(i.qty)||0)},0)+' ширхэг</span></div><div class="oc-tot">'+fmt(o.total)+'</div></div>'+
+        '<div class="oc-eta">'+IC_TRUCK+'<div><b>'+eta.big+'</b><span>'+eta.sub+'</span></div></div>'+
+        '<div class="ot" role="list" aria-label="Захиалгын төлөв">'+STEPS.map(function(x,i){return '<div role="listitem" class="'+(i<=step?'on':'')+(i===step?' cur':'')+'">'+st(x)+'</div>'}).join('')+'</div>'+
+        '<div class="oc-act">'+(o.status==='Shipped'?'<button class="btn" type="button" data-recv="'+esc(o.id)+'">Би захиалгаа хүлээн авлаа</button>':'')+
+        '<button class="oc-more" type="button" data-order="'+esc(o.id)+'" aria-expanded="'+open+'">'+(open?'Хураах':'Дэлгэрэнгүй')+'</button></div>'+
+        (open?'<div class="detail"><div class="items">'+itemRows(o.items)+'</div><p style="margin:0"><button class="link" type="button" data-rcpt="'+esc(o.id)+'">Баримт харах / хэвлэх</button></p>'+(o.status==='Processing'&&!o.sample?'<p class="fine" style="margin:0">'+(o.proofAt?'Гүйлгээний мэдээлэл хүлээн авлаа ('+fdt(o.proofAt)+'). Бид шалгаж баталгаажуулна.':'Таны '+fmt(o.total)+' шилжүүлгийг хүлээж байна. <button class="link" type="button" data-pay-open="'+esc(o.id)+'">Гүйлгээний мэдээлэл илгээх</button>')+'</p>':'')+'</div>':'')+
+      '</article>';
+    }).join('') : '<div class="oc-empty"><b>Захиалга алга</b><span>Захиалга өгсний дараа энд харагдана.</span><a class="btn" href="#home" data-go="shop">Дэлгүүр хэсэх</a></div>';
   }
   function renderProfile(){
     renderNotifyUI(); renderAvatar(); $('#pName').textContent=user.name; $('#pEmail').textContent=user.email; $('#pSince').textContent=fdate(user.since||Date.now());
