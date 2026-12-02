@@ -376,10 +376,14 @@ body.tip-off [data-tip]::after{opacity:0!important}
 .otd{padding:4px 14px 18px 54px;display:grid;gap:14px}
 .otd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px}
 .otd-g small{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
-.ot-bulk{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:16px;background:#0d0d0d;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);font-size:13px;font-weight:600}
+.ot-bulk{position:fixed;z-index:45;left:12px;right:12px;margin:0 auto;width:max-content;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;flex-wrap:nowrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:16px;background:#0d0d0d;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);font-size:13px;font-weight:600}
 .ot-bulk[hidden]{display:none}
-.ot-bulk button{height:36px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14)}
+.ot-bulk>span{font-size:13px;font-weight:600;color:#fff;white-space:nowrap;margin-right:4px}
+.ot-bulk button{white-space:nowrap}
+.ot-bulk button{height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14)}
 .ot-bulk .b-ship{background:#2563eb}
+.ot-bulk .b-del{background:#dc2626}
+.ot-bulk button:disabled{opacity:.5}
 .ot-bulk .b-x{width:36px;padding:0;font-size:20px;line-height:1}
 .ot-bulk button:active{transform:scale(.97)}
 @media (min-width:860px){
@@ -1084,7 +1088,7 @@ h1,h2,h3{font-family:var(--display)}
       <div class="kpis" id="adminKpi"></div>
       <div class="ot-tools"><label class="ot-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="adminQ" type="search" placeholder="Дугаар, нэр, утсаар хайх" autocomplete="off" aria-label="Захиалга хайх"></label><div class="tabs ot-tabs" id="adminTabs" role="tablist"></div></div>
       <div id="adminOrders"></div>
-      <div class="ot-bulk" id="adminBulk" hidden role="region" aria-label="Сонгосон захиалгууд"><span id="adminBulkN"></span><button type="button" class="b-ship" data-obulk="Shipped">Илгээсэн болгох</button><button type="button" class="b-proc" data-obulk="Processing">Боловсруулж байна</button><button type="button" class="b-x" data-oclear aria-label="Сонголтыг цуцлах">&times;</button></div>
+      <div class="ot-bulk" id="adminBulk" hidden role="region" aria-label="Сонгосон захиалгууд"><span id="adminBulkN"></span><button type="button" class="b-ship" data-obulk="Shipped">Илгээх</button><button type="button" class="b-proc" data-obulk="Processing">Буцаах</button><button type="button" class="b-del" data-odel>Устгах</button><button type="button" class="b-x" data-oclear aria-label="Сонголтыг цуцлах">&times;</button></div>
       <h2 style="font-size:20px;margin:48px 0 6px">Бараа</h2>
       <p class="mute" style="margin:0 0 14px">Шинэ бараа нэмэх, нэр, үнэ, мэдээлэл, зургийг засах, сайтаас нуух боломжтой. Үлдэгдлийн тоог энд шууд оруулаад "Хадгалах" дарна. Захиалга ирэх бүрд тоо автоматаар хасагдана, 0 болбол сайт дээр "Дууссан" гэж харагдана. Тоо оруулаагүй бараа хязгааргүй гэж тооцогдоно.</p>
       <button class="btn" type="button" data-padd style="margin-bottom:16px">Шинэ бараа нэмэх</button>
@@ -1400,6 +1404,10 @@ h1,h2,h3{font-family:var(--display)}
   };
   remote.adminSetStatus=function(id,status){
     return sb.from('orders').update({status:status}).eq('code',id).select('code').then(function(r){if(r.error)throw r.error;if(!r.data.length)throw new Error('no change')});
+  };
+  local.adminDeleteOrder=function(){return Promise.reject(new Error('admin only'))};
+  remote.adminDeleteOrder=function(id){
+    return sb.from('orders').delete().eq('code',id).select('code').then(function(r){if(r.error)throw r.error;if(!r.data.length)throw new Error('no change')});
   };
   remote.confirmReceived=function(id){
     return sb.from('orders').update({status:'Delivered',received_at:new Date().toISOString()}).eq('code',id).select('code').then(function(r){if(r.error)throw r.error;if(!r.data.length)throw new Error('no change')});
@@ -2459,8 +2467,24 @@ h1,h2,h3{font-family:var(--display)}
       if(status==='Shipped'&&sb&&good.length) Promise.all(good.map(function(r){return sb.functions.invoke('notify-order',{body:{code:r.id}}).then(function(x){return x&&x.data&&x.data.sent?1:0},function(){return 0})})).then(function(a){var n=a.reduce(function(x,y){return x+y},0);setTimeout(function(){toast(n?n+' хэрэглэгчид мэдэгдэл илгээлээ ✓':'Хэрэглэгч мэдэгдэл асаагаагүй тул push илгээгдсэнгүй')},1800)});
     });
   }
+  function deleteAdminOrders(codes){
+    var todo=codes.filter(function(id){return adminList.some(function(x){return x.id===id})});
+    if(!todo.length) return;
+    if(!confirm(todo.length+' захиалгыг БҮРМӨСӨН устгах уу? Сэргээх боломжгүй.')) return;
+    var btn=$('#adminBulk .b-del'); btn.disabled=true;
+    Promise.all(todo.map(function(id){return api.adminDeleteOrder(id).then(function(){return {id:id,ok:true}},function(){return {id:id,ok:false}})})).then(function(res){
+      var ok={}; res.forEach(function(r){if(r.ok)ok[r.id]=1});
+      adminList=adminList.filter(function(o){return !ok[o.id]});
+      adminSel={}; res.forEach(function(r){if(!r.ok)adminSel[r.id]=1});
+      if(adminOpen&&ok[adminOpen]) adminOpen='';
+      btn.disabled=false; renderAdmin();
+      var n=Object.keys(ok).length, bad=res.length-n;
+      toast(bad?n+' устгагдлаа, '+bad+' амжилтгүй':(n+' захиалга устгагдлаа'));
+    });
+  }
   (function(){
     var box=$('#adminOrders');
+    document.body.appendChild($('#adminBulk'));
     box.addEventListener('change',function(e){
       var c=e.target;
       if(c.id==='oSelAll'){adminVisible().forEach(function(o){if(c.checked)adminSel[o.id]=1;else delete adminSel[o.id]});renderAdmin()}
@@ -2476,7 +2500,8 @@ h1,h2,h3{font-family:var(--display)}
     });
     $('#adminQ').addEventListener('input',function(){adminQ=this.value;renderAdmin()});
     $('#adminBulk').addEventListener('click',function(e){
-      var b=e.target.closest('[data-obulk],[data-oclear]'); if(!b) return;
+      var b=e.target.closest('[data-obulk],[data-oclear],[data-odel]'); if(!b) return;
+      if(b.hasAttribute('data-odel')){deleteAdminOrders(Object.keys(adminSel));return}
       if(b.hasAttribute('data-oclear')){adminSel={};renderAdmin();return}
       setAdminStatus(Object.keys(adminSel),b.getAttribute('data-obulk'));
     });
