@@ -2,7 +2,7 @@
 <html lang="mn">
 <head>
 <meta charset="utf-8">
-<script>try{history.scrollRestoration="manual"}catch(e){}</script>
+<script>try{history.scrollRestoration="manual";if(location.hash&&location.hash!=="#home")history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>MGSTORE</title>
 <meta name="description" content="MGSTORE — powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.">
