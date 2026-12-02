@@ -382,6 +382,10 @@ body.tip-off [data-tip]::after{opacity:0!important}
 .ot-bulk button{white-space:nowrap}
 .ot-bulk button{height:36px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14)}
 .ot-bulk .b-ship{background:#2563eb}
+.eta-ed{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:10px 0}
+.eta-ed small{display:block;margin-bottom:4px;color:var(--mute);font-size:12px}
+.eta-ed input{height:40px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
+.eta-ed .link{height:40px}
 .ot-bulk .b-del{background:#dc2626}
 .ot-bulk button:disabled{opacity:.5}
 .ot-bulk .b-x{width:36px;padding:0;font-size:20px;line-height:1}
@@ -1374,9 +1378,9 @@ h1,h2,h3{font-family:var(--display)}
     signIn:function(email,pass){return sb.auth.signInWithPassword({email:email,password:pass}).then(function(r){if(r.error)throw r.error;return toUser(r.data.user)})},
     signOut:function(){return sb.auth.signOut()},
     orders:function(){
-      return sb.from('orders').select('code,status,items,total,created_at,proof_at').eq('user_id',user.id).order('created_at',{ascending:false}).then(function(r){
+      return sb.from('orders').select('code,status,items,total,created_at,proof_at,eta_at').eq('user_id',user.id).order('created_at',{ascending:false}).then(function(r){
         if(r.error) throw r.error;
-        return r.data.map(function(o){return {id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,proofAt:o.proof_at?Date.parse(o.proof_at):0}});
+        return r.data.map(function(o){return {id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,proofAt:o.proof_at?Date.parse(o.proof_at):0,etaAt:o.eta_at?Date.parse(o.eta_at):0}});
       });
     },
     placeOrder:function(info,items,tot){
@@ -1397,13 +1401,17 @@ h1,h2,h3{font-family:var(--display)}
   };
   remote.isAdmin=function(){return sb.from('admins').select('user_id').maybeSingle().then(function(r){if(r.error)throw r.error;return !!r.data})};
   remote.adminOrders=function(){
-    return sb.from('orders').select('code,status,items,total,customer_name,phone,address,city,created_at,proof_path,proof_at,pay_bank,pay_name,pay_amount,paid_at').order('created_at',{ascending:false}).then(function(r){
+    return sb.from('orders').select('code,status,items,total,customer_name,phone,address,city,created_at,proof_path,proof_at,pay_bank,pay_name,pay_amount,paid_at,eta_at').order('created_at',{ascending:false}).then(function(r){
       if(r.error) throw r.error;
-      return r.data.map(function(o){return {id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,name:o.customer_name,phone:o.phone,address:o.address,city:o.city,proofPath:o.proof_path||'',proofAt:o.proof_at?Date.parse(o.proof_at):0,payBank:o.pay_bank||'',payName:o.pay_name||'',payAmount:o.pay_amount||0,paidAt:o.paid_at?Date.parse(o.paid_at):0}});
+      return r.data.map(function(o){return {id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,name:o.customer_name,phone:o.phone,address:o.address,city:o.city,proofPath:o.proof_path||'',proofAt:o.proof_at?Date.parse(o.proof_at):0,payBank:o.pay_bank||'',payName:o.pay_name||'',payAmount:o.pay_amount||0,paidAt:o.paid_at?Date.parse(o.paid_at):0,etaAt:o.eta_at?Date.parse(o.eta_at):0}});
     });
   };
   remote.adminSetStatus=function(id,status){
     return sb.from('orders').update({status:status}).eq('code',id).select('code').then(function(r){if(r.error)throw r.error;if(!r.data.length)throw new Error('no change')});
+  };
+  local.adminSetEta=function(){return Promise.reject(new Error('admin only'))};
+  remote.adminSetEta=function(id,ms){
+    return sb.from('orders').update({eta_at:ms?new Date(ms).toISOString():null}).eq('code',id).select('code').then(function(r){if(r.error)throw r.error;if(!r.data.length)throw new Error('no change')});
   };
   local.adminDeleteOrder=function(){return Promise.reject(new Error('admin only'))};
   remote.adminDeleteOrder=function(id){
@@ -2207,6 +2215,7 @@ h1,h2,h3{font-family:var(--display)}
   function thumbFor(name){var n=String(name||'').toLowerCase(),b=null;PRODUCTS.forEach(function(p){if(!b&&n.indexOf(String(p.name).toLowerCase())===0)b=p});return b&&b.img?'<img src="'+esc(b.img)+'" alt="" loading="lazy">':'<span>'+esc(String(name||'?').trim().charAt(0).toUpperCase())+'</span>'}
   function etaInfo(o){
     if(o.status==='Delivered')return {big:'Хүргэгдсэн',sub:'Баярлалаа, дахин захиалаарай'};
+    if(o.status!=='Delivered'&&o.etaAt){var d=new Date(o.etaAt),pad=function(n){return (n<10?'0':'')+n};return {big:d.getFullYear()+'.'+pad(d.getMonth()+1)+'.'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes()),sub:'Хүрэх хугацаа'}}
     if(o.status==='Shipped'){var h=Math.ceil((o.date+48*36e5-Date.now())/36e5);if(h<=0)return {big:'Удахгүй',sub:'Таны бараа замдаа яваа'};return {big:h<=24?h+' цаг':Math.ceil(h/24)+' хоног',sub:'Хүргэгдэх ойролцоо хугацаа'}}
     return {big:'12–24 цаг',sub:'Төлбөр баталгаажсанаас хойш хүргэнэ'};
   }
@@ -2418,6 +2427,10 @@ h1,h2,h3{font-family:var(--display)}
       return !q||[o.id,o.name,o.phone,o.address,o.city].join(' ').toLowerCase().indexOf(q)>=0;
     });
   }
+  function etaVal(ms){if(!ms)return '';var d=new Date(ms),p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
+  function saveEta(id,ms){
+    api.adminSetEta(id,ms).then(function(){adminList.forEach(function(o){if(o.id===id)o.etaAt=ms||0});renderAdmin();toast(ms?'Хүрэх цагийг хадгаллаа':'Хүрэх цагийг арилгалаа')},function(){toast('Хадгалж чадсангүй')});
+  }
   function otDetail(o){
     return '<div class="otd"><div class="otd-g">'+
       '<div><small>Хаяг</small><span>'+esc(o.address)+', '+esc(o.city)+'</span></div>'+
@@ -2425,6 +2438,7 @@ h1,h2,h3{font-family:var(--display)}
       '<div><small>Гүйлгээний утга</small><b class="mono">'+esc(o.id)+'</b></div>'+
       '<div><small>Төлбөрийн баримт</small>'+(o.proofPath?'<button class="link" type="button" data-tip="Төлбөрийн баримтыг нээх" data-proof="'+esc(o.proofPath)+'">Харах</button> <span class="mute">('+fdt(o.proofAt)+')</span>':'<span class="mute">'+(o.status==='Processing'?'Ирээгүй':'—')+'</span>')+'</div></div>'+
       '<div class="items">'+itemRows(o.items)+'</div>'+
+      (o.status==='Delivered'?'':'<div class="eta-ed"><label><small>Хүрэх цаг</small><input type="datetime-local" data-etain="'+esc(o.id)+'" value="'+etaVal(o.etaAt)+'"></label><button type="button" class="link" data-etasave="'+esc(o.id)+'">Хадгалах</button>'+(o.etaAt?'<button type="button" class="link" data-etaclr="'+esc(o.id)+'">Арилгах</button>':'')+'</div>')+
       (o.status==='Delivered'?'<div class="mute">Хэрэглэгч бараагаа хүлээн авсан.</div>':'<div class="sw">'+STEPS.slice(0,2).map(function(x){return '<button type="button" data-aset="'+esc(o.id)+'|'+x+'" aria-pressed="'+(o.status===x)+'">'+st(x)+'</button>'}).join('')+'</div>')+
     '</div>';
   }
@@ -2491,6 +2505,9 @@ h1,h2,h3{font-family:var(--display)}
       else if(c.hasAttribute&&c.hasAttribute('data-osel')){var id=c.getAttribute('data-osel');if(c.checked)adminSel[id]=1;else delete adminSel[id];renderAdmin()}
     });
     box.addEventListener('click',function(e){
+      var sv=e.target.closest('[data-etasave]'),cl=e.target.closest('[data-etaclr]');
+      if(sv){var id=sv.getAttribute('data-etasave'),inp=box.querySelector('[data-etain="'+id+'"]'),t=inp&&inp.value?new Date(inp.value).getTime():0;if(!t){toast('Огноо, цагаа сонгоно уу');return}saveEta(id,t);return}
+      if(cl){saveEta(cl.getAttribute('data-etaclr'),0);return}
       if(e.target.closest('input,label,a,button')) return;
       var r=e.target.closest('[data-oopen]'); if(!r) return;
       var id=r.getAttribute('data-oopen'); adminOpen=adminOpen===id?'':id; renderAdmin();
