@@ -335,6 +335,60 @@ body.tip-off [data-tip]::after{opacity:0!important}
   #grid .card[aria-hidden] .cbody>.sk{margin:8px 0 0 !important}
   #grid .card[aria-hidden] .cbody>.sk:last-child{margin-top:10px !important}
 }
+
+/* admin orders: minimal table */
+.ot-tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:18px 0 14px}
+.ot-search{position:relative;flex:1 1 240px;max-width:380px}
+.ot-search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round}
+.ot-search input{width:100%;height:42px;padding:0 14px 0 38px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:inherit;font-size:16px}
+.ot-search input:focus{outline:0;border-color:var(--fg)}
+.ot-tabs{margin:0;gap:4px;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--block)}
+.ot-tabs button{border:0;border-radius:9px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--mute);margin:0;white-space:nowrap}
+.ot-tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ot-tabs .tn{margin-left:4px;font-family:var(--mono);font-size:11px;opacity:.7}
+.otbl{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--bg)}
+.otr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"cb id tot" "cb cu st";gap:4px 12px;align-items:center;padding:12px 14px;cursor:pointer}
+.otc{grid-area:cb;display:grid;place-items:center;align-self:start;padding-top:2px;cursor:pointer}
+.otc input{width:18px;height:18px;accent-color:#16a34a;cursor:pointer;margin:0}
+.ot-id{grid-area:id}.ot-cu{grid-area:cu}.ot-tot{grid-area:tot;text-align:right;text-transform:none;letter-spacing:0;font-size:14px}.ot-st{grid-area:st;justify-self:end}.ot-it{display:none}
+.ot-id b,.ot-cu b{display:block;font-size:14px;font-weight:600}
+.ot-id small,.ot-cu small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.ot-head{background:var(--block);cursor:default;padding-block:10px;font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);grid-template-areas:"cb ha ha";grid-template-columns:28px 1fr}
+.ot-head>span{display:none}.ot-head .ot-ha{display:block;grid-area:ha}
+.otw{border-top:1px solid var(--line);transition:background .15s}
+.otw:first-of-type{border-top:0}
+.otw .otr:hover{background:var(--block)}
+.otw.sel{background:color-mix(in srgb,#16a34a 7%,transparent)}
+.otw.open{background:var(--block)}
+.otr:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.stp{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:600;white-space:nowrap;background:#f1f3f5;color:#5b6470}
+.stp i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.stp-Processing{background:#fff3df;color:#b45309}
+.stp-Shipped{background:#e0edff;color:#1d4ed8}
+.stp-Delivered{background:#dcfce7;color:#15803d}
+:root[data-theme="dark"] .stp-Processing{background:rgba(245,158,11,.16);color:#fbbf24}
+:root[data-theme="dark"] .stp-Shipped{background:rgba(59,130,246,.18);color:#93c5fd}
+:root[data-theme="dark"] .stp-Delivered{background:rgba(34,197,94,.16);color:#86efac}
+.otd{padding:4px 14px 18px 54px;display:grid;gap:14px}
+.otd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 20px}
+.otd-g small{display:block;font-size:11px;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.ot-bulk{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:16px;background:#0d0d0d;color:#fff;box-shadow:0 14px 34px rgba(0,0,0,.35);font-size:13px;font-weight:600}
+.ot-bulk[hidden]{display:none}
+.ot-bulk button{height:36px;padding:0 14px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;background:rgba(255,255,255,.14)}
+.ot-bulk .b-ship{background:#2563eb}
+.ot-bulk .b-x{width:36px;padding:0;font-size:20px;line-height:1}
+.ot-bulk button:active{transform:scale(.97)}
+@media (min-width:860px){
+  .otr{grid-template-columns:28px minmax(120px,1fr) minmax(130px,1.1fr) minmax(0,1.5fr) 100px 168px;grid-template-areas:"cb id cu it tot st";gap:14px;padding:14px 16px}
+  .ot-it{display:block;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .ot-tot{text-align:left}.ot-st{justify-self:start}
+  .ot-head{grid-template-areas:"cb h1 h2 h3 h4 h5";grid-template-columns:28px minmax(120px,1fr) minmax(130px,1.1fr) minmax(0,1.5fr) 110px 130px}
+  .ot-head>span{display:block}.ot-head .ot-ha{display:none}
+  .ot-h1{grid-area:h1}.ot-h2{grid-area:h2}.ot-h3{grid-area:h3}.ot-h4{grid-area:h4}.ot-h5{grid-area:h5}
+  .otd{padding-left:58px}
+  .ot-bulk{bottom:24px}
+}
+@media (prefers-reduced-motion:reduce){.otw{transition:none}}
 /* premium checkout look */
 :root{--pm-card:#fff;--pm-tint:#f4f6fa;--pm-line:#e8ebf2;--pm-shadow:0 10px 30px rgba(40,60,100,.09);--pm-btn:linear-gradient(110deg,#0b0b0b,#3b3b3b)}
 :root[data-theme="dark"]{--pm-card:#171717;--pm-tint:#1f1f1f;--pm-line:#2c2c2c;--pm-shadow:0 10px 30px rgba(0,0,0,.45);--pm-btn:linear-gradient(110deg,#f1f1f1,#cfcfcf)}
@@ -1024,8 +1078,9 @@ h1,h2,h3{font-family:var(--display)}
     <div class="wrap profile">
       <h1>Захиалгууд</h1>
       <div class="kpis" id="adminKpi"></div>
-      <div class="tabs" id="adminTabs" role="tablist"></div>
+      <div class="ot-tools"><label class="ot-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input id="adminQ" type="search" placeholder="Дугаар, нэр, утсаар хайх" autocomplete="off" aria-label="Захиалга хайх"></label><div class="tabs ot-tabs" id="adminTabs" role="tablist"></div></div>
       <div id="adminOrders"></div>
+      <div class="ot-bulk" id="adminBulk" hidden role="region" aria-label="Сонгосон захиалгууд"><span id="adminBulkN"></span><button type="button" class="b-ship" data-obulk="Shipped">Илгээсэн болгох</button><button type="button" class="b-proc" data-obulk="Processing">Боловсруулж байна</button><button type="button" class="b-x" data-oclear aria-label="Сонголтыг цуцлах">&times;</button></div>
       <h2 style="font-size:20px;margin:48px 0 6px">Бараа</h2>
       <p class="mute" style="margin:0 0 14px">Шинэ бараа нэмэх, нэр, үнэ, мэдээлэл, зургийг засах, сайтаас нуух боломжтой. Үлдэгдлийн тоог энд шууд оруулаад "Хадгалах" дарна. Захиалга ирэх бүрд тоо автоматаар хасагдана, 0 болбол сайт дээр "Дууссан" гэж харагдана. Тоо оруулаагүй бараа хязгааргүй гэж тооцогдоно.</p>
       <button class="btn" type="button" data-padd style="margin-bottom:16px">Шинэ бараа нэмэх</button>
@@ -2342,26 +2397,86 @@ h1,h2,h3{font-family:var(--display)}
     var done=adminList.filter(function(o){return o.status==='Shipped'||o.status==='Delivered'}),rev=done.reduce(function(a,o){return a+(Number(o.total)||0)},0),pend=adminList.filter(function(o){return o.status==='Processing'}).length;
     k.innerHTML='<div class="kpi"><small>Нийт захиалга</small><b>'+adminList.length+'</b></div><div class="kpi"><small>Хүлээгдэж буй</small><b>'+pend+'</b><i>Боловсруулж байна</i></div><div class="kpi"><small>Илгээсэн орлого</small><b>'+fmt(rev)+'</b><i>'+done.length+' захиалга</i></div><div class="kpi"><small>Бараа</small><b>'+ALLP.length+'</b></div>';
   }
+  var adminSel={}, adminOpen='', adminQ='';
+  function stp(x){return '<span class="stp stp-'+esc(x)+'"><i></i>'+esc(st(x))+'</span>'}
+  function adminVisible(){
+    var q=adminQ.trim().toLowerCase();
+    return adminList.filter(function(o){
+      if(adminFilter!=='All'&&o.status!==adminFilter) return false;
+      return !q||[o.id,o.name,o.phone,o.address,o.city].join(' ').toLowerCase().indexOf(q)>=0;
+    });
+  }
+  function otDetail(o){
+    return '<div class="otd"><div class="otd-g">'+
+      '<div><small>Хаяг</small><span>'+esc(o.address)+', '+esc(o.city)+'</span></div>'+
+      '<div><small>Утас</small><a class="link" href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></div>'+
+      '<div><small>Гүйлгээний утга</small><b class="mono">'+esc(o.id)+'</b></div>'+
+      '<div><small>Төлбөрийн баримт</small>'+(o.proofPath?'<button class="link" type="button" data-tip="Төлбөрийн баримтыг нээх" data-proof="'+esc(o.proofPath)+'">Харах</button> <span class="mute">('+fdt(o.proofAt)+')</span>':'<span class="mute">'+(o.status==='Processing'?'Ирээгүй':'—')+'</span>')+'</div></div>'+
+      '<div class="items">'+itemRows(o.items)+'</div>'+
+      (o.status==='Delivered'?'<div class="mute">Хэрэглэгч бараагаа хүлээн авсан.</div>':'<div class="sw">'+STEPS.slice(0,2).map(function(x){return '<button type="button" data-aset="'+esc(o.id)+'|'+x+'" aria-pressed="'+(o.status===x)+'">'+st(x)+'</button>'}).join('')+'</div>')+
+    '</div>';
+  }
   function renderAdmin(){
     renderKpis();
     $('#adminTabs').innerHTML=['All'].concat(STEPS).map(function(t){
       var n=t==='All'?adminList.length:adminList.filter(function(o){return o.status===t}).length;
-      return '<button type="button" role="tab" data-afilter="'+t+'" aria-selected="'+(adminFilter===t)+'">'+(t==='All'?'Бүгд':st(t))+' ('+n+')</button>';
+      return '<button type="button" role="tab" data-afilter="'+t+'" aria-selected="'+(adminFilter===t)+'">'+(t==='All'?'Бүгд':st(t))+' <span class="tn">'+n+'</span></button>';
     }).join('');
-    var l=adminFilter==='All'?adminList:adminList.filter(function(o){return o.status===adminFilter});
-    $('#adminOrders').innerHTML=l.length?l.map(function(o){
-      return '<div class="aorder"><div class="ahead"><span class="oid">'+esc(o.id)+'</span>'+
-        '<span class="mute">'+fdt(o.date)+'</span>'+
-        '<span class="pill'+(o.status==='Delivered'?' fill':'')+'">'+st(o.status)+'</span><span class="mono">'+fmt(o.total)+'</span></div>'+
-        '<div><b>'+esc(o.name)+'</b> &nbsp; <a class="link" href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></div>'+
-        '<div class="mute">'+esc(o.address)+', '+esc(o.city)+'</div>'+
-        '<div><span class="mute">Гүйлгээний утга:</span> <b class="mono">'+esc(o.id)+'</b> <span class="mute">'+esc((Array.isArray(o.items)?o.items:[]).map(function(i){return i.name}).join(', '))+'</span></div>'+
-        (o.proofPath?'<div><span class="mute">Төлбөрийн баримт ('+fdt(o.proofAt)+')</span> &nbsp; <button class="link" type="button" data-tip="Төлбөрийн баримтыг нээх" data-proof="'+esc(o.proofPath)+'">Харах</button></div>'+
-          '':(o.status==='Processing'?'<div class="mute">Төлбөрийн баримт ирээгүй</div>':''))+
-        '<div class="items">'+itemRows(o.items)+'</div>'+
-        (o.status==='Delivered'?'<div class="mute">Хэрэглэгч бараагаа хүлээн авсан.</div>':'<div class="sw">'+STEPS.slice(0,2).map(function(s){return '<button type="button" data-aset="'+esc(o.id)+'|'+s+'" aria-pressed="'+(o.status===s)+'">'+st(s)+'</button>'}).join('')+'</div>')+'</div>';
-    }).join(''):'<div class="empty" style="text-align:left">Энд захиалга алга.</div>';
+    var ids={}; adminList.forEach(function(o){ids[o.id]=1}); Object.keys(adminSel).forEach(function(k){if(!ids[k])delete adminSel[k]});
+    var l=adminVisible(), nsel=l.filter(function(o){return adminSel[o.id]}).length;
+    $('#adminOrders').innerHTML=l.length?
+      '<div class="otbl"><div class="ot-head otr"><label class="otc"><input type="checkbox" id="oSelAll" aria-label="Бүгдийг сонгох"'+(nsel&&nsel===l.length?' checked':'')+'></label><span class="ot-ha">Бүгдийг сонгох</span><span class="ot-h1">Захиалга</span><span class="ot-h2">Хэрэглэгч</span><span class="ot-h3">Бараа</span><span class="ot-h4">Дүн</span><span class="ot-h5">Төлөв</span></div>'+
+      l.map(function(o){
+        var it=Array.isArray(o.items)?o.items:[], open=adminOpen===o.id, sel=!!adminSel[o.id];
+        return '<div class="otw'+(sel?' sel':'')+(open?' open':'')+'"><div class="otr" data-oopen="'+esc(o.id)+'" role="button" tabindex="0" aria-expanded="'+open+'">'+
+          '<label class="otc"><input type="checkbox" data-osel="'+esc(o.id)+'"'+(sel?' checked':'')+' aria-label="Сонгох '+esc(o.id)+'"></label>'+
+          '<div class="ot-id"><b class="oid">'+esc(o.id)+'</b><small>'+fdt(o.date)+'</small></div>'+
+          '<div class="ot-cu"><b>'+esc(o.name)+'</b><small>'+esc(o.phone)+'</small></div>'+
+          '<div class="ot-it">'+(it.length?esc(it[0].name)+(it.length>1?' <span class="mute">+'+(it.length-1)+'</span>':''):'—')+'</div>'+
+          '<div class="ot-tot mono">'+fmt(o.total)+'</div>'+
+          '<div class="ot-st">'+stp(o.status)+'</div></div>'+
+          (open?otDetail(o):'')+'</div>';
+      }).join('')+'</div>'
+      :'<div class="empty" style="text-align:left">'+(adminQ?'Хайлтад тохирох захиалга олдсонгүй.':'Энд захиалга алга.')+'</div>';
+    var total=Object.keys(adminSel).length;
+    $('#adminBulk').hidden=!total; $('#adminBulkN').textContent=total+' сонгосон';
   }
+  function setAdminStatus(codes,status){
+    var todo=codes.filter(function(id){var o=adminList.filter(function(x){return x.id===id})[0];return o&&o.status!==status&&o.status!=='Delivered'});
+    if(!todo.length){toast('Өөрчлөх захиалга алга');return}
+    if(todo.length>1&&!confirm(todo.length+' захиалгыг "'+st(status)+'" болгох уу?')) return;
+    var before={}; adminList.forEach(function(o){if(todo.indexOf(o.id)>=0){before[o.id]=o.status;o.status=status}});
+    adminSel={}; renderAdmin();
+    Promise.all(todo.map(function(id){return api.adminSetStatus(id,status).then(function(){return {id:id,ok:true}},function(){return {id:id,ok:false}})})).then(function(res){
+      var bad=res.filter(function(r){return !r.ok}), good=res.filter(function(r){return r.ok});
+      bad.forEach(function(r){adminList.forEach(function(o){if(o.id===r.id)o.status=before[r.id]})});
+      renderAdmin();
+      toast(bad.length?(good.length+' амжилттай, '+bad.length+' амжилтгүй. Амжилтгүйг өмнөх төлөвт буцаалаа.'):(good.length>1?good.length+' захиалга "'+st(status)+'" боллоо':good[0].id+': '+st(status)+' болгож өөрчиллөө'));
+      if(status==='Shipped'&&sb&&good.length) Promise.all(good.map(function(r){return sb.functions.invoke('notify-order',{body:{code:r.id}}).then(function(x){return x&&x.data&&x.data.sent?1:0},function(){return 0})})).then(function(a){var n=a.reduce(function(x,y){return x+y},0);setTimeout(function(){toast(n?n+' хэрэглэгчид мэдэгдэл илгээлээ ✓':'Хэрэглэгч мэдэгдэл асаагаагүй тул push илгээгдсэнгүй')},1800)});
+    });
+  }
+  (function(){
+    var box=$('#adminOrders');
+    box.addEventListener('change',function(e){
+      var c=e.target;
+      if(c.id==='oSelAll'){adminVisible().forEach(function(o){if(c.checked)adminSel[o.id]=1;else delete adminSel[o.id]});renderAdmin()}
+      else if(c.hasAttribute&&c.hasAttribute('data-osel')){var id=c.getAttribute('data-osel');if(c.checked)adminSel[id]=1;else delete adminSel[id];renderAdmin()}
+    });
+    box.addEventListener('click',function(e){
+      if(e.target.closest('input,label,a,button')) return;
+      var r=e.target.closest('[data-oopen]'); if(!r) return;
+      var id=r.getAttribute('data-oopen'); adminOpen=adminOpen===id?'':id; renderAdmin();
+    });
+    box.addEventListener('keydown',function(e){
+      if((e.key==='Enter'||e.key===' ')&&e.target.hasAttribute&&e.target.hasAttribute('data-oopen')){e.preventDefault();var id=e.target.getAttribute('data-oopen');adminOpen=adminOpen===id?'':id;renderAdmin()}
+    });
+    $('#adminQ').addEventListener('input',function(){adminQ=this.value;renderAdmin()});
+    $('#adminBulk').addEventListener('click',function(e){
+      var b=e.target.closest('[data-obulk],[data-oclear]'); if(!b) return;
+      if(b.hasAttribute('data-oclear')){adminSel={};renderAdmin();return}
+      setAdminStatus(Object.keys(adminSel),b.getAttribute('data-obulk'));
+    });
+  })();
 
   /* ---------- profile photo ---------- */
   function avatarImg(src){var im=document.createElement('img');im.alt='';im.src=src;return im}
@@ -2535,14 +2650,7 @@ h1,h2,h3{font-family:var(--display)}
     }
     else if(t.hasAttribute('data-afilter')){adminFilter=t.getAttribute('data-afilter');renderAdmin()}
     else if(t.hasAttribute('data-aset')){
-      var pr=t.getAttribute('data-aset').split('|');
-      var before=null; adminList.forEach(function(o){if(o.id===pr[0]){before=o.status;o.status=pr[1]}});
-      renderAdmin(); toast(pr[0]+': '+st(pr[1])+' болгож өөрчиллөө');
-      api.adminSetStatus(pr[0],pr[1]).then(function(){
-        if(pr[1]==='Shipped'&&sb) sb.functions.invoke('notify-order',{body:{code:pr[0]}}).then(function(r){var n=r&&r.data&&r.data.sent;toast(n?'Хэрэглэгчид мэдэгдэл илгээлээ ✓':'Хэрэглэгч мэдэгдэл асаагаагүй тул push илгээгдсэнгүй')},function(){})
-      },function(){
-        adminList.forEach(function(o){if(o.id===pr[0]&&before)o.status=before});renderAdmin();toast('Төлөв өөрчилж чадсангүй. Өмнөх төлөвт буцаалаа.');
-      });
+      var pr=t.getAttribute('data-aset').split('|'); setAdminStatus([pr[0]],pr[1]);
     }
     else if(t.hasAttribute('data-copy')){
       var v=t.getAttribute('data-copy');
