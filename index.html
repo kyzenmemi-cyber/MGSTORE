@@ -1041,7 +1041,7 @@ h1,h2,h3{font-family:var(--display)}
     <div class="wrap"><div class="rvw" id="rvHome" hidden></div></div>
     <div class="info" id="info">
       <div class="wrap">
-        <div><b>Хүргэлт</b><span class="mute">Захиалга баталгаажсанаас хойш 12-24 цагийн дотор хүргэнэ. Хүргэлтийн төлбөр 8’000₮, PC сет захиалбал хүргэлт үнэгүй.</span></div>
+        <div><b>Хүргэлт</b><span class="mute">Захиалга баталгаажсанаас хойш 12-24 цагийн дотор хүргэнэ. Хүргэлтийн төлбөр 8’000₮.</span></div>
         <div><b>Төлбөр</b><span class="mute">Банкаар шилжүүлнэ. <a class="link" href="#payment">Төлбөрийн мэдээлэл харах</a>.</span></div>
         <div><b>Холбоо барих</b><span class="mute">90120029 дугаарт залгана уу, өдөр бүр 09:00–22:00. Захиалгаа бүртгэлээсээ хянаарай.</span></div>
       </div>
@@ -1148,7 +1148,7 @@ h1,h2,h3{font-family:var(--display)}
       </div>
       <h2>Хүргэлт</h2>
       <details open><summary>Хэзээ хүргэх вэ?</summary><p>Төлбөр орж ирснээс хойш 12-24 цагийн дотор хүргэнэ.</p></details>
-      <details><summary>Хүргэлтийн төлбөр хэд вэ?</summary><p>Хүргэлтийн төлбөр 8’000₮. PC сет захиалбал хүргэлт үнэгүй.</p></details>
+      <details><summary>Хүргэлтийн төлбөр хэд вэ?</summary><p>Хүргэлтийн төлбөр 8’000₮.</p></details>
       <details><summary>Захиалгаа хэрхэн хянах вэ?</summary><p>Нэвтэрсний дараа «Миний бүртгэл» хэсэгт захиалга бүрийн төлөв (Боловсруулж байна → Илгээсэн → Хүргэгдсэн) харагдана. Захиалга илгээгдэхэд мэдэгдэл ирнэ.</p></details>
       <h2>Төлбөр</h2>
       <details><summary>Яаж төлөх вэ?</summary><p>Банкны шилжүүлгээр төлнө. Захиалга илгээсний дараа гарах кодоо гүйлгээний утга дээр бичнэ үү. Дэлгэрэнгүйг <a class="link" href="#payment">Төлбөр</a> хэсгээс үзнэ.</p></details>
@@ -1167,7 +1167,7 @@ h1,h2,h3{font-family:var(--display)}
       <h1>Төлбөр</h1>
       <ol class="how">
         <li>Сайтаар захиалга өгч, захиалгын кодоо (жишээ нь MG-127867) тэмдэглэж аваарай.</li>
-        <li>Барааны үнэ дээр хүргэлтийн 8’000₮-ийг (PC сет захиалбал хүргэлт үнэгүй) нэмж, дүнг бүтнээр нь доорх дансанд шилжүүлнэ. Гүйлгээний утга дээр захиалгын код болон барааныхаа нэрийг бичнэ.</li>
+        <li>Барааны үнэ дээр хүргэлтийн 8’000₮-ийг нэмж, дүнг бүтнээр нь доорх дансанд шилжүүлнэ. Гүйлгээний утга дээр захиалгын код болон барааныхаа нэрийг бичнэ.</li>
         <li>Доорх товчийг дарж төлбөрийн баримтын зургаа илгээнэ. Бид баталгаажуулж, 12-24 цагийн дотор хүргэнэ.</li>
       </ol>
       <div id="payPage" style="max-width:480px"></div>
@@ -1249,8 +1249,7 @@ h1,h2,h3{font-family:var(--display)}
 (function(){
   var CUR = '₮';
   var DELIVERY = 8000;
-  // ordering either PC set makes the whole order's delivery free
-  var FREE_SHIP = [201054, 201055];
+  var FREE_SHIP = [];
   function delivery(l){return (l||cart).some(function(c){return FREE_SHIP.indexOf(c.id)>=0})?0:DELIVERY}
   var BANK = {acct:'5251490150', name:'Чингис Хүрэлбаатар'};
   
@@ -2767,7 +2766,7 @@ h1,h2,h3{font-family:var(--display)}
     openModal('<button class="x link" type="button" data-close-modal>Хаах</button>'+
       '<p class="mono mute" style="margin:0 0 10px">Тавтай морил</p>'+
       '<h2 id="modalTitle">12-24 цагийн дотор хүргэнэ</h2>'+
-      '<p class="mute" style="margin:12px 0 20px">Хүргэлтийн төлбөр 8’000₮, PC сет захиалбал үнэгүй. Асуух зүйл байвал 90120029 дугаарт залгана уу, өдөр бүр 09:00–22:00.</p>'+
+      '<p class="mute" style="margin:12px 0 20px">Хүргэлтийн төлбөр 8’000₮. Асуух зүйл байвал 90120029 дугаарт залгана уу, өдөр бүр 09:00–22:00.</p>'+
       ''+
       '<button class="btn block" type="button" data-close-modal>Дэлгүүр хэсэх</button>');
     
