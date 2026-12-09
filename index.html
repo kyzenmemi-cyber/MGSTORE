@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <script>try{history.scrollRestoration="manual";if(location.hash&&location.hash!=="#home")history.replaceState(null,"",location.pathname+location.search+"#home")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>MGSTORE</title>
+<title>MGSTORE — Powerbank, чихэвч, цэнэглэгч, гар утасны дагалдах хэрэгсэл</title>
 <meta name="description" content="MGSTORE — powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://mgstore-mn.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MGSTORE">
-<meta property="og:title" content="MGSTORE">
+<meta property="og:title" content="MGSTORE — Powerbank, чихэвч, цэнэглэгч, гар утасны дагалдах хэрэгсэл">
 <meta property="og:description" content="Powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.">
 <meta property="og:url" content="https://mgstore-mn.vercel.app/">
 <meta property="og:image" content="https://mgstore-mn.vercel.app/og-image.png">
@@ -19,7 +20,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MGSTORE">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MGSTORE">
+<meta name="twitter:title" content="MGSTORE — Powerbank, чихэвч, цэнэглэгч, гар утасны дагалдах хэрэгсэл">
+<meta name="twitter:description" content="Powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.">
 <link rel="icon" href="https://mgstore-mn.vercel.app/og-image.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="twitter:image" content="https://mgstore-mn.vercel.app/og-image.png">
@@ -984,10 +986,12 @@ h1,h2,h3{font-family:var(--display)}
 .profile h1{font-family:var(--display);text-transform:none;font-weight:700;letter-spacing:-.035em;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:6px 0 24px}
 /* footer */
 .site-foot{border-top:1px solid var(--line);margin-top:20px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 </style>
-
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Store", "@id": "https://mgstore-mn.vercel.app/#store", "name": "MGSTORE", "url": "https://mgstore-mn.vercel.app/", "logo": "https://mgstore-mn.vercel.app/logo.jpg", "image": "https://mgstore-mn.vercel.app/og-image.png", "description": "Powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.", "telephone": "+97690120029", "address": {"@type": "PostalAddress", "streetAddress": "Улаанхуаран ТОК center В1 давхар", "addressCountry": "MN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "22:00"}], "sameAs": ["https://www.facebook.com/share/1JHT6my4yf/", "https://www.instagram.com/mgstore.mn"]}, {"@type": "WebSite", "@id": "https://mgstore-mn.vercel.app/#website", "url": "https://mgstore-mn.vercel.app/", "name": "MGSTORE", "inLanguage": "mn", "publisher": {"@id": "https://mgstore-mn.vercel.app/#store"}}]}</script>
 </head>
 <body>
+<noscript><p style="padding:16px">MGSTORE — powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ. Захиалахын тулд JavaScript-ийг идэвхжүүлнэ үү. Утас 90120029.</p></noscript>
 <div class="announce mono"><div class="wrap">12-24 цагийн дотор хүргэнэ. Утас 90120029, өдөр бүр 09:00–22:00. Улаанхуаран ТОК center В1 давхар</div>
 </div>
 
@@ -1009,6 +1013,7 @@ h1,h2,h3{font-family:var(--display)}
 
 <main>
   <section id="viewHome">
+    <h1 class="sr">MGSTORE — Powerbank, чихэвч, цэнэглэгч, гар утасны дагалдах хэрэгсэл</h1>
     <div class="wrap banner" id="banner" aria-roledescription="carousel" aria-label="Онцлох">
       <div class="hero-box" id="heroBox">
         <div class="hero-track" id="heroTrack"><div class="hero-slide sk" aria-hidden="true"></div></div>
@@ -1747,7 +1752,7 @@ h1,h2,h3{font-family:var(--display)}
   function heroSlides(){
     if(HERO_LOADING) return ['<div class="hero-slide sk" aria-hidden="true"></div>'];
     var out=POSTERS.map(function(x){
-      var im='<img class="bg" src="'+esc(x.image_url)+'" alt="" draggable="false" onload="this.classList.add(\'ok\');this.parentNode.classList.remove(\'sk\')" onerror="this.parentNode.classList.remove(\'sk\')">';
+      var im='<img class="bg" src="'+esc(x.image_url)+'" alt="MGSTORE онцлох зар" draggable="false" onload="this.classList.add(\'ok\');this.parentNode.classList.remove(\'sk\')" onerror="this.parentNode.classList.remove(\'sk\')">';
       return (x.link&&/^(https?:\/\/|#)/i.test(x.link))?'<a class="hero-slide s-poster sk" href="'+esc(x.link)+'"'+(/^https?:/i.test(x.link)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':'<div class="hero-slide s-poster sk">'+im+'</div>';
     });
     out.push('<a class="hero-slide s-ship" href="#info" data-go="info"><div class="big">12-24</div><div class="hs-in"><span class="hs-kick">Хүргэлт</span><h2 class="hs-t">12-24 цагийн дотор хүргэнэ</h2><p class="hs-p">Төлбөр орсноос хойш хурдан хүргэнэ. Банкны шилжүүлгээр төлнө.</p><span class="hs-cta">Дэлгэрэнгүй</span></div></a>');

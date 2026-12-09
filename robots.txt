@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mgstore-mn.vercel.app/sitemap.xml
