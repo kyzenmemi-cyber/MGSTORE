@@ -1141,6 +1141,7 @@ h1,h2,h3{font-family:var(--display)}
 .card .cr .was{font-size:14px;color:var(--mute);text-decoration:line-through;white-space:nowrap;font-family:var(--mono)}
 #grid .lowrow,.card .lowrow{margin:8px 0 0;padding:0;min-height:0}
 .card .lowrow:empty{display:none}
+.card .lowpill{padding:3px 9px;font-size:12px}
 .card .cd{margin-top:6px;font-size:12.5px;color:var(--mute)}
 .card .cbtns{display:flex;gap:8px;margin-top:auto;padding-top:14px}
 .card .cbtns>button{flex:1 1 0;min-width:0;height:40px;border-radius:10px;font-size:14px;font-weight:600;margin:0;padding:0 6px;white-space:nowrap;display:flex;align-items:center;justify-content:center;border:1px solid var(--fg)}
@@ -1827,14 +1828,14 @@ h1,h2,h3{font-family:var(--display)}
   }
   function cardHtml(p){
       var gone=soldOut(p.id), left=leftOf(p.id), pct=p.old>p.price?Math.round((1-p.price/p.old)*100):0, rl=revOf(p.id);
-      var lowP='<div class="lowrow">'+((!gone&&left!==undefined&&left>0)?(left<=3?'<span class="lowpill"><i></i>Сүүлийн '+left+' ширхэг<span class="lx"> үлдсэн</span></span>':''):'')+'</div>';
+      var lowP='<div class="lowrow">'+((!gone&&left!==undefined&&left>0)?(left<=3?'<span class="lowpill"><i></i>Сүүлийн '+left+'</span>':''):'')+'</div>';
       var badge=gone?'<span class="badge">Дууссан</span>':(pct>0?'<span class="badge sale-b">−'+pct+'%</span>':(NEWIDS[p.id]?'<span class="badge new-b">Шинэ</span>':(HITIDS[p.id]?'<span class="badge hit-b">Хит</span>':'')));
       var dots=(p.colors&&p.colors.length>1&&p.colors.some(function(c){return c.img}))?'<div class="dots" role="group" aria-label="Өнгө">'+p.colors.slice(0,6).map(function(c,i){return '<button type="button" data-cc="'+p.id+':'+i+'" aria-label="'+esc(c.n)+'" aria-pressed="'+(i===0)+'"></button>'}).join('')+'</div>':'';
       return '<article class="card">'+
         '<div class="media'+(dots?' sw':'')+'"><button class="ph" type="button" data-qv="'+p.id+'" aria-label="'+esc(p.name)+'">'+pic(p)+'</button>'+badge+
         '<button class="heart" type="button" data-wish="'+p.id+'" aria-pressed="'+isWish(p.id)+'" aria-label="'+(isWish(p.id)?'Хадгалснаас хасах':'Хадгалах')+'">'+SVG_HEART+'</button>'+dots+'</div>'+
         '<div class="cbody"><div class="ctop"><div class="cl"><h3 data-qv="'+p.id+'" style="cursor:pointer">'+esc(p.name)+'</h3>'+
-        '<div class="crate">'+(rl.length?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><b>'+(Math.round(avgOf(rl)*10)/10)+'</b><span>('+rl.length+')</span>':'')+'</div></div>'+
+        '</div>'+
         '<div class="cr"><span class="price">'+(p.old>p.price?fmt(p.price)+'</span><s class="was">'+fmt(p.old)+'</s>':fmt(p.price)+'</span>')+'</div></div>'+
         lowP+endsHtml(p)+
         '<div class="cbtns">'+(gone?'<button class="add" type="button" disabled>Дууссан</button>':'<button class="cbuy" type="button" data-buy="'+p.id+'">Шууд авах</button><button class="add" type="button" data-add="'+p.id+'">Сагслах</button>')+'</div></div>'+
@@ -2891,7 +2892,13 @@ h1,h2,h3{font-family:var(--display)}
       // optimistic: show "Хүргэгдсэн" at once, undo it if the server refuses
       var rid=t.getAttribute('data-recv'), prevSt={};
       lastOrders.forEach(function(o){prevSt[o.id]=o.status;if(o.id===rid)o.status='Delivered'});
-      renderOrders(); toast('Баярлалаа. Таны захиалгыг хүлээн авсан гэж тэмдэглэлээ.');
+      renderOrders();
+      var ro=lastOrders.filter(function(o){return o.id===rid})[0], rit=ro&&Array.isArray(ro.items)&&ro.items[0], rpid=rit&&(rit.id||rit.product_id||(PRODUCTS.filter(function(x){return x.name===rit.name})[0]||{}).id);
+      openModal('<div class="rcp rv-ask"><button class="x" type="button" data-close-modal="1" aria-label="Хаах">✕</button><h3>Баярлалаа!</h3><p style="margin:10px 0 4px;line-height:1.5">Захиалгаа хүлээн авсан тань баярлалаа. Барааныхаа зураг, скриншотыг бидэнд илгээж, сэтгэгдлээ үлдээвэл бидэнд маш их тус болно.</p>'+
+        '<div class="rcp-acts" style="flex-direction:column;gap:8px;margin-top:14px">'+
+        '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1JHT6my4yf/?mibextid=wwXIfr">Скриншот илгээх (Facebook)</a>'+
+        (rpid?'<a class="btn ghost" href="#product/'+esc(rpid)+'" data-close-modal="1">Сэтгэгдэл бичих</a>':'')+
+        '<button class="btn ghost" type="button" data-close-modal="1">Дараа</button></div></div>');
       api.confirmReceived(rid).then(function(){if(sb&&user)store.set('mg_oc_'+user.id,lastOrders)},
         function(){lastOrders.forEach(function(o){if(prevSt[o.id]!==undefined)o.status=prevSt[o.id]});renderOrders();toast('Захиалгыг шинэчилж чадсангүй. Дахин оролдоно уу.')});
     }
