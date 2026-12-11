@@ -1578,9 +1578,9 @@ h1,h2,h3{font-family:var(--display)}
   };
   remote.isAdmin=function(){return sb.from('admins').select('user_id').maybeSingle().then(function(r){if(r.error)throw r.error;return !!r.data})};
   remote.adminOrders=function(){
-    return sb.from('orders').select('code,status,items,total,customer_name,phone,address,city,created_at,proof_path,proof_at,pay_bank,pay_name,pay_amount,paid_at,eta_at').order('created_at',{ascending:false}).then(function(r){
+    return sb.from('orders').select('code,status,items,total,customer_name,phone,address,city,created_at,proof_path,proof_at,pay_bank,pay_name,pay_amount,paid_at,eta_at,delivery_proof_path,delivery_proof_at').order('created_at',{ascending:false}).then(function(r){
       if(r.error) throw r.error;
-      return r.data.map(function(o){return {id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,name:o.customer_name,phone:o.phone,address:o.address,city:o.city,proofPath:o.proof_path||'',proofAt:o.proof_at?Date.parse(o.proof_at):0,payBank:o.pay_bank||'',payName:o.pay_name||'',payAmount:o.pay_amount||0,paidAt:o.paid_at?Date.parse(o.paid_at):0,etaAt:o.eta_at?Date.parse(o.eta_at):0}});
+      return r.data.map(function(o){return {dProofPath:o.delivery_proof_path||'',dProofAt:o.delivery_proof_at?Date.parse(o.delivery_proof_at):0,id:o.code,date:Date.parse(o.created_at),status:o.status,total:o.total,items:o.items,name:o.customer_name,phone:o.phone,address:o.address,city:o.city,proofPath:o.proof_path||'',proofAt:o.proof_at?Date.parse(o.proof_at):0,payBank:o.pay_bank||'',payName:o.pay_name||'',payAmount:o.pay_amount||0,paidAt:o.paid_at?Date.parse(o.paid_at):0,etaAt:o.eta_at?Date.parse(o.eta_at):0}});
     });
   };
   remote.adminSetStatus=function(id,status){
@@ -1603,6 +1603,11 @@ h1,h2,h3{font-family:var(--display)}
     o.proofAt=Date.now();
     store.set('mg_orders',all); return Promise.resolve();
   };
+  local.sendDeliveryProof=function(id,blob){
+    var all=store.get('mg_orders',{}), o=(all[user.email]||[]).filter(function(x){return x.id===id})[0];
+    if(!o||o.status!=='Delivered') return Promise.reject(new Error('no order'));
+    o.dProofAt=Date.now(); store.set('mg_orders',all); return Promise.resolve();
+  };
   local.proofUrl=function(){return Promise.reject(new Error('admin only'))};
   // the file goes to a private bucket under the customer's own folder, then attach_proof links it to the customer's own order
   remote.sendProof=function(id,blob,info){
@@ -1615,6 +1620,13 @@ h1,h2,h3{font-family:var(--display)}
       // the email is best effort: the details are already saved and show in the admin page
       sb.functions.invoke('send-proof',{body:{code:id}}).catch(function(){});
     });
+  };
+  remote.sendDeliveryProof=function(id,blob){
+    var path=user.id+'/d-'+id+'-'+Date.now()+'.jpg';
+    return sb.storage.from('proofs').upload(path,blob,{contentType:'image/jpeg'}).then(function(r){
+      if(r.error) throw r.error;
+      return sb.rpc('attach_delivery_proof',{p_code:id,p_path:path});
+    }).then(function(r){if(r.error) throw r.error});
   };
   remote.proofUrl=function(path){
     return sb.storage.from('proofs').createSignedUrl(path,600).then(function(r){if(r.error) throw r.error;return r.data.signedUrl});
@@ -2329,6 +2341,17 @@ h1,h2,h3{font-family:var(--display)}
       };
     },function(){toast('Захиалгыг ачаалж чадсангүй. Дахин оролдоно уу.')});
   }
+  document.addEventListener('submit',function(e){
+    var f=e.target.closest&&e.target.closest('#dpForm'); if(!f) return; e.preventDefault();
+    var err=$('#dpErr'), fl=$('#dpFile').files[0], btn=f.querySelector('button[type="submit"]');
+    if(!fl){err.textContent='Баримтын зургаа сонгоно уу.';return}
+    if(!/^image\//.test(fl.type)){err.textContent='Зөвхөн зураг (JPG, PNG) сонгоно уу.';return}
+    if(fl.size>15*1024*1024){err.textContent='Зураг хэт том байна. 15MB-аас бага зураг сонгоно уу.';return}
+    err.textContent=''; btn.disabled=true;
+    shrinkImage(fl).then(function(b){return api.sendDeliveryProof(f.getAttribute('data-code'),b)}).then(function(){
+      closeModal(); toast('Баримт админд илгээгдлээ. Баярлалаа!');
+    },function(){btn.disabled=false;err.textContent='Илгээж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.'});
+  });
   document.addEventListener('click',function(e){
     if(e.target.closest('[data-signin]')) return openAuth('Гүйлгээний мэдээлэл илгээхийн тулд нэвтэрнэ үү');
     var po=e.target.closest('[data-pay-open]'); if(po) return openPay(po.getAttribute('data-pay-open'));
@@ -2336,7 +2359,7 @@ h1,h2,h3{font-family:var(--display)}
     t.disabled=true;
     api.proofUrl(t.getAttribute('data-proof')).then(function(u){
       t.disabled=false;
-      openModal('<button class="x link" type="button" data-close-modal>Хаах</button><h2 id="modalTitle">Төлбөрийн баримт</h2><img src="'+esc(u)+'" alt="Төлбөрийн баримт" style="width:100%;max-height:70vh;object-fit:contain;margin-top:16px">',true);
+      var pt=t.getAttribute('data-ptitle')||'Төлбөрийн баримт';openModal('<button class="x link" type="button" data-close-modal>Хаах</button><h2 id="modalTitle">'+esc(pt)+'</h2><img src="'+esc(u)+'" alt="'+esc(pt)+'" style="width:100%;max-height:70vh;object-fit:contain;margin-top:16px">',true);
     },function(){t.disabled=false;toast('Баримтыг нээж чадсангүй.')});
   });
 
@@ -2434,7 +2457,7 @@ h1,h2,h3{font-family:var(--display)}
         '<div class="oc-body"><div class="oc-ths">'+th+'</div><div class="oc-sum"><b>'+esc(its.length?its[0].name:'')+(its.length>1?' +'+(its.length-1):'')+'</b><span>'+its.reduce(function(a,i){return a+(Number(i.qty)||0)},0)+' ширхэг</span></div><div class="oc-tot">'+fmt(o.total)+'</div></div>'+
         '<div class="oc-eta">'+IC_TRUCK+'<div><b>'+eta.big+'</b><span>'+eta.sub+'</span></div></div>'+
         '<div class="ot" role="list" aria-label="Захиалгын төлөв">'+STEPS.map(function(x,i){return '<div role="listitem" class="'+(i<=step?'on':'')+(i===step?' cur':'')+'">'+st(x)+'</div>'}).join('')+'</div>'+
-        '<div class="oc-act">'+(o.status==='Shipped'?'<button class="btn" type="button" data-recv="'+esc(o.id)+'">Би захиалгаа хүлээн авлаа</button>':'')+
+        '<div class="oc-act">'+(o.status==='Shipped'?(o.etaAt&&Date.now()<o.etaAt?'<button class="btn" type="button" disabled>Хүрэх цаг болсны дараа баталгаажуулна</button>':'<button class="btn" type="button" data-recv="'+esc(o.id)+'">Би захиалгаа хүлээн авлаа</button>'):'')+
         '<button class="oc-more" type="button" data-order="'+esc(o.id)+'" aria-expanded="'+open+'">'+(open?'Хураах':'Дэлгэрэнгүй')+'</button></div>'+
         (open?'<div class="detail"><div class="items">'+itemRows(o.items)+'</div><p style="margin:0"><button class="link" type="button" data-rcpt="'+esc(o.id)+'">Баримт харах / хэвлэх</button></p>'+(o.status==='Processing'&&!o.sample?'<p class="fine" style="margin:0">'+(o.proofAt?'Гүйлгээний мэдээлэл хүлээн авлаа ('+fdt(o.proofAt)+'). Бид шалгаж баталгаажуулна.':'Таны '+fmt(o.total)+' шилжүүлгийг хүлээж байна. <button class="link" type="button" data-pay-open="'+esc(o.id)+'">Гүйлгээний мэдээлэл илгээх</button>')+'</p>':'')+'</div>':'')+
       '</article>';
@@ -2637,6 +2660,7 @@ h1,h2,h3{font-family:var(--display)}
       '<div><small>Хаяг</small><span>'+esc(o.address)+', '+esc(o.city)+'</span></div>'+
       '<div><small>Утас</small><a class="link" href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></div>'+
       '<div><small>Гүйлгээний утга</small><b class="mono">'+esc(o.id)+'</b></div>'+
+      '<div><small>Хүргэгдсэн баримт</small>'+(o.dProofPath?'<button class="link" type="button" data-ptitle="Хүргэгдсэн баримт" data-proof="'+esc(o.dProofPath)+'">Харах</button> <span class="mute">('+fdt(o.dProofAt)+')</span>':'<span class="mute">—</span>')+'</div>'+
       '<div><small>Төлбөрийн баримт</small>'+(o.proofPath?'<button class="link" type="button" data-tip="Төлбөрийн баримтыг нээх" data-proof="'+esc(o.proofPath)+'">Харах</button> <span class="mute">('+fdt(o.proofAt)+')</span>':'<span class="mute">'+(o.status==='Processing'?'Ирээгүй':'—')+'</span>')+'</div></div>'+
       '<div class="items">'+itemRows(o.items)+'</div>'+
       (o.status==='Delivered'?'':'<div class="eta-ed"><label><small>Хүрэх цаг</small><input type="datetime-local" data-etain="'+esc(o.id)+'" value="'+etaVal(o.etaAt)+'"></label><button type="button" class="link" data-etasave="'+esc(o.id)+'">Хадгалах</button>'+(o.etaAt?'<button type="button" class="link" data-etaclr="'+esc(o.id)+'">Арилгах</button>':'')+'</div>')+
@@ -2891,16 +2915,17 @@ h1,h2,h3{font-family:var(--display)}
     else if(t.hasAttribute('data-recv')){
       // optimistic: show "Хүргэгдсэн" at once, undo it if the server refuses
       var rid=t.getAttribute('data-recv'), prevSt={};
+      var go0=lastOrders.filter(function(o){return o.id===rid})[0]; if(go0&&go0.etaAt&&Date.now()<go0.etaAt){toast('Хүрэх цаг болсны дараа баталгаажуулна уу.');renderOrders();return}
       lastOrders.forEach(function(o){prevSt[o.id]=o.status;if(o.id===rid)o.status='Delivered'});
       renderOrders();
       var ro=lastOrders.filter(function(o){return o.id===rid})[0], rit=ro&&Array.isArray(ro.items)&&ro.items[0], rpid=rit&&(rit.id||rit.product_id||(PRODUCTS.filter(function(x){return x.name===rit.name})[0]||{}).id);
-      openModal('<div class="rcp rv-ask"><button class="x" type="button" data-close-modal="1" aria-label="Хаах">✕</button><h3>Баярлалаа!</h3><p style="margin:10px 0 4px;line-height:1.5">Захиалгаа хүлээн авсан тань баярлалаа. Барааныхаа зураг, скриншотыг бидэнд илгээж, сэтгэгдлээ үлдээвэл бидэнд маш их тус болно.</p>'+
+      openModal('<div class="rcp rv-ask" id="dpBox"><button class="x" type="button" data-close-modal="1" aria-label="Хаах">✕</button><h3>Баярлалаа!</h3><p style="margin:10px 0 4px;line-height:1.5">Захиалгаа хүлээн авсанд баярлалаа. Хүргэгдсэн барааныхаа баримтын зургийг админд илгээж, сэтгэгдлээ үлдээвэл бидэнд маш их тус болно.</p>'+
         '<div class="rcp-acts" style="flex-direction:column;gap:8px;margin-top:14px">'+
-        '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1JHT6my4yf/?mibextid=wwXIfr">Скриншот илгээх (Facebook)</a>'+
+        '<form id="dpForm" data-code="'+esc(rid)+'" style="display:flex;flex-direction:column;gap:8px"><label for="dpFile" style="font-weight:600">Хүргэгдсэн баримт</label><input id="dpFile" type="file" accept="image/*"><div id="dpErr" class="fine" style="color:var(--sale)" role="alert"></div><button class="btn" type="submit">Баримт илгээх</button></form>'+
         (rpid?'<a class="btn ghost" href="#product/'+esc(rpid)+'" data-close-modal="1">Сэтгэгдэл бичих</a>':'')+
         '<button class="btn ghost" type="button" data-close-modal="1">Дараа</button></div></div>');
       api.confirmReceived(rid).then(function(){if(sb&&user)store.set('mg_oc_'+user.id,lastOrders)},
-        function(){lastOrders.forEach(function(o){if(prevSt[o.id]!==undefined)o.status=prevSt[o.id]});renderOrders();toast('Захиалгыг шинэчилж чадсангүй. Дахин оролдоно уу.')});
+        function(){lastOrders.forEach(function(o){if(prevSt[o.id]!==undefined)o.status=prevSt[o.id]});renderOrders();closeModal();toast('Захиалгыг шинэчилж чадсангүй. Дахин оролдоно уу.')});
     }
     else if(t.hasAttribute('data-afilter')){adminFilter=t.getAttribute('data-afilter');renderAdmin()}
     else if(t.hasAttribute('data-aset')){
