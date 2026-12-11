@@ -991,6 +991,134 @@ h1,h2,h3{font-family:var(--display)}
 /* footer */
 .site-foot{border-top:1px solid var(--line);margin-top:20px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ===== v4 polish: hero, cards, prices, typography, product details, stepper, profile, menu ===== */
+:root{--sale:#c62f2f;--sale-bg:#fdeceb;--sale-fg:#a42323}
+:root[data-theme="dark"]{--sale:#e5484d;--sale-bg:#3a1d1f;--sale-fg:#f4a3a6}
+/* hero */
+.hero-box{background:#0a0a0b;border:0;box-shadow:0 24px 60px -34px rgba(0,0,0,.6)}
+.s-ship,:root[data-theme="dark"] .s-ship{background:radial-gradient(120% 100% at 100% 0%,#34363d 0%,rgba(52,54,61,0) 58%),linear-gradient(135deg,#18191c,#050506);color:#fff}
+.s-ship .big{color:rgba(255,255,255,.06);right:3%}
+.s-ship{aspect-ratio:auto;min-height:352px}
+.s-ship .hs-in{max-width:90%;gap:12px;padding-top:26px}
+.s-ship .hs-cta::after{margin-left:2px}
+.s-ship .hs-cta,.hs-ghost{text-decoration:none}
+.s-ship .hs-kick{color:#b4b4bc;opacity:1;text-transform:none;letter-spacing:.03em;font-size:14px;font-weight:600}
+.s-ship .hs-t,:root[data-theme="dark"] .s-ship .hs-t{color:#fff;font-weight:800;letter-spacing:-.035em;line-height:1.02;font-size:clamp(32px,9vw,60px);max-width:12ch}
+.s-ship .hs-p,:root[data-theme="dark"] .s-ship .hs-p{color:#d0d0d6;opacity:1;font-size:clamp(15px,4vw,18px);line-height:1.45;max-width:32ch}
+.hs-btns{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.s-ship .hs-cta,:root[data-theme="dark"] .s-ship .hs-cta{margin:0;background:#fff;color:#0a0a0a;padding:14px 24px;font-size:16px;font-weight:700;box-shadow:0 10px 26px -12px rgba(255,255,255,.5)}
+.hs-ghost{color:#fff;font-weight:600;font-size:15px;padding:12px 2px;text-decoration:underline!important;text-underline-offset:5px;text-decoration-color:rgba(255,255,255,.45)}
+.hs-chips{display:none;gap:8px;list-style:none;padding:0;margin:8px 0 0;flex-wrap:wrap}
+@media (min-width:700px){.s-ship{min-height:380px}.s-ship .hs-in{max-width:62%;padding-top:40px}.hs-chips{display:flex}.hs-chips li{padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;color:#e4e4e8}}
+/* prices: black current price, gray old price, red only for sale markers */
+.sale{color:var(--fg);font-weight:700}
+.was{margin-left:8px;color:var(--mute);font-weight:400;font-size:.86em;text-decoration:line-through;text-decoration-color:currentColor;text-decoration-thickness:1px}
+.card .price{font-size:17px;color:var(--fg);display:flex;align-items:baseline;flex-wrap:wrap}
+.card .prow{justify-content:flex-start}
+.cd{color:var(--sale);font-size:12.5px}
+.pp-price,.pp-price .sale{color:var(--fg)}
+.pp-badge,.pp-badge{background:var(--sale);color:#fff;font-size:13px}
+.pp-new{color:var(--fg)}
+.heart[aria-pressed="true"]{color:var(--sale)}
+/* badges: one size, one corner */
+.badge{left:12px;top:12px;height:26px;display:inline-flex;align-items:center;padding:0 11px;font-size:12.5px;font-weight:600;letter-spacing:0}
+.badge.sale-b,.badge.low-b{background:var(--sale);color:#fff}
+.badge.new-b{background:var(--fg);color:var(--bg)}
+.badge.hit-b{background:var(--bg);color:var(--fg);box-shadow:inset 0 0 0 1px var(--silver)}
+.lowpill,.left.lg.low{background:var(--sale-bg);color:var(--sale-fg)}
+.left.low{color:var(--sale-fg)}
+.lowpill{font-size:12.5px}
+/* cards: same media box, same text rhythm */
+.card .media{aspect-ratio:auto}
+.card .ph{aspect-ratio:1/1}
+.card .cbody{gap:6px;padding-top:14px}
+.ccat{font-size:13px}
+.card h3{font-size:15.5px;line-height:1.32;font-weight:600}
+@media (max-width:420px){.card h3{font-size:15px}}
+.card .add{height:46px;font-size:15px}
+.lowrow{min-height:26px}
+/* readable secondary text */
+.mute.mono{font-size:13px}
+.fine{font-size:13.5px}
+.left{font-size:13px}
+.ck-line small,.oc-date,.oc-sum span,.oc-eta span,.pm-opt{font-size:13.5px}
+.menu-sec>.mono{font-size:12.5px;letter-spacing:.04em}
+.pstats span{font-size:13.5px}
+.pp-spec li,.pp-notes div{font-size:15.5px}
+/* product page detail sections */
+.pp-secs{margin-top:26px;border-bottom:1px solid var(--line)}
+.pp-sec{border-top:1px solid var(--line)}
+.pp-sec summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-weight:700;font-size:17px;cursor:pointer;list-style:none;min-height:56px}
+.pp-sec summary::-webkit-details-marker{display:none}
+.pp-sec summary::after{content:"+";font-size:24px;font-weight:400;color:var(--mute);line-height:1}
+.pp-sec[open] summary::after{content:"\2013"}
+.pp-sec summary:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:6px}
+.pp-sb{padding:0 0 20px;font-size:15.5px;line-height:1.6}
+.pp-sb p{margin:0 0 10px}
+.pp-sb .sm{font-size:14px;margin-top:12px}
+.spec-l{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.spec-l li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.spec-l li:last-child{border-bottom:0}
+.spec-l li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--fg);align-self:flex-start}
+.spec-l li:has(b)::before{display:none}
+.spec-l b{flex:0 0 38%;font-weight:600}
+.chips-c{display:flex;gap:8px;flex-wrap:wrap}
+.chips-c span{padding:8px 16px;border-radius:999px;background:var(--block);font-weight:600;font-size:14.5px}
+.dl-g{display:grid;gap:14px}
+.dl-g div{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:12px}
+.dl-g b{font-weight:600}
+/* checkout steps */
+.cks{display:flex;list-style:none;margin:6px 0 22px;padding:0;counter-reset:none}
+.cks li{flex:1;display:grid;justify-items:center;gap:8px;position:relative;text-align:center;font-size:13px;font-weight:500;color:var(--mute)}
+.cks li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:2px;background:var(--line)}
+.cks li:first-child::before{display:none}
+.cks li i{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px;background:var(--bg);border:2px solid var(--line);color:var(--mute)}
+.cks li i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cks li.done,.cks li.cur{color:var(--fg)}
+.cks li.done i{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.cks li.done::before,.cks li.cur::before{background:var(--fg)}
+.cks li.cur i{border-color:var(--fg);box-shadow:0 0 0 4px color-mix(in srgb,var(--fg) 14%,transparent)}
+.cks li.cur{font-weight:700}
+@media (max-width:380px){.cks li{font-size:12px}}
+#cartSteps .cks{margin-top:14px}
+/* profile header */
+.p-head{display:flex;align-items:center;gap:20px;background:var(--block);border-radius:24px;padding:22px;margin:0 0 14px}
+.p-head .av{width:88px;height:88px;font-size:34px;background:var(--bg);border:0;box-shadow:0 0 0 1px var(--line)}
+.ph-info{flex:1;min-width:0;display:grid;gap:4px}
+.ph-name{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.ph-mail{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.ph-since{font-size:13.5px;color:var(--mute)}
+.p-head .av-actions{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:8px}
+.p-head .av-actions .btn{padding:8px 16px;font-size:13.5px}
+.ph-out{align-self:flex-start;padding:9px 18px;font-size:14px;flex:none}
+.p-grid{grid-template-columns:minmax(0,1fr)}
+.pstats{margin-bottom:26px}
+@media (max-width:560px){.p-head{flex-wrap:wrap;padding:18px}.p-head .av{width:72px;height:72px}.ph-out{width:100%;order:3}.ph-name{font-size:20px}}
+/* order cards */
+.oc{padding:22px;gap:18px}
+.oc-h{padding-bottom:14px;border-bottom:1px solid var(--line)}
+.oc-id{font-size:17px}
+.oc-pill{font-size:13px;padding:6px 14px}
+:root[data-theme="dark"] .oc-pill{background:#3b2f12;color:#f6d58a}
+:root[data-theme="dark"] .oc.st-Shipped .oc-pill{background:#14305a;color:#a9c8ff}
+:root[data-theme="dark"] .oc.st-Delivered .oc-pill{background:#12391f;color:#9be3b1}
+.oc-sum b{font-size:15.5px}
+.oc-tot{font-size:18px}
+/* menu */
+.drawer.menu{width:min(360px,100%)}
+.drawer.menu header{padding:22px 22px 18px}
+.drawer.menu header h2{font-size:24px}
+.menu-body{padding:6px 0 28px}
+.menu-sec{padding:22px 16px 0}
+.menu-sec>.mono{padding:0 6px 10px;color:var(--mute);text-transform:uppercase}
+.menu-sec .menu-row{border:0;border-radius:14px;padding:0 14px;min-height:52px;font-size:16px;font-weight:600;margin-bottom:2px}
+.menu-sec .menu-row:first-of-type{border-top:0}
+.menu-sec .menu-row:active,.menu-sec .menu-row:focus-visible{background:var(--fg);color:var(--bg)}
+@media (hover:hover){.menu-sec .menu-row:hover{background:var(--block)}}
+.menu-sec+.menu-sec{margin-top:6px;border-top:1px solid var(--line);margin-inline:16px;padding-inline:0}
+.menu-sec+.menu-sec>.mono{padding-inline:0 }
+.menu-sec .menu-row{margin-inline:-14px;width:calc(100% + 28px)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Store", "@id": "https://mgstore-mn.vercel.app/#store", "name": "MGSTORE", "url": "https://mgstore-mn.vercel.app/", "logo": "https://mgstore-mn.vercel.app/logo.jpg", "image": "https://mgstore-mn.vercel.app/og-image.png", "description": "Powerbank, цэнэглэгч болон гар утасны дагалдах хэрэгсэл. 12-24 цагийн дотор хүргэнэ.", "telephone": "+97690120029", "address": {"@type": "PostalAddress", "streetAddress": "Улаанхуаран ТОК center В1 давхар", "addressCountry": "MN"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "22:00"}], "sameAs": ["https://www.facebook.com/share/1JHT6my4yf/", "https://www.instagram.com/mgstore.mn"]}, {"@type": "WebSite", "@id": "https://mgstore-mn.vercel.app/#website", "url": "https://mgstore-mn.vercel.app/", "name": "MGSTORE", "inLanguage": "mn", "publisher": {"@id": "https://mgstore-mn.vercel.app/#store"}}]}</script>
 </head>
@@ -1061,24 +1189,22 @@ h1,h2,h3{font-family:var(--display)}
     <div class="wrap profile">
       <h1>Миний бүртгэл</h1>
       <div id="npProfile"></div>
-      <div class="p-grid">
-        <div class="p-card">
-          <div class="av-row">
-            <div class="av" id="pAv" aria-hidden="true"></div>
-            <div class="av-actions">
-              <button class="btn ghost" type="button" id="avPick">Зураг оруулах</button>
-              <button class="link" type="button" id="avDel" hidden>Зураг устгах</button>
-              <span class="av-note" id="avNote" role="status"></span>
-            </div>
-            <input type="file" id="avFile" accept="image/*" hidden>
+      <div class="p-head">
+        <div class="av" id="pAv" aria-hidden="true"></div>
+        <div class="ph-info">
+          <div class="ph-name" id="pName"></div>
+          <div class="ph-mail" id="pEmail"></div>
+          <div class="ph-since">Бүртгүүлсэн: <span id="pSince"></span></div>
+          <div class="av-actions">
+            <button class="btn ghost" type="button" id="avPick">Зураг оруулах</button>
+            <button class="link" type="button" id="avDel" hidden>Зураг устгах</button>
+            <span class="av-note" id="avNote" role="status"></span>
           </div>
-          <dl>
-            <div><dt>Нэр</dt><dd id="pName"></dd></div>
-            <div><dt>И-мэйл</dt><dd id="pEmail"></dd></div>
-            <div><dt>Бүртгүүлсэн огноо</dt><dd id="pSince"></dd></div>
-          </dl>
-          <button class="btn ghost block" type="button" id="signOut">Гарах</button>
+          <input type="file" id="avFile" accept="image/*" hidden>
         </div>
+        <button class="btn ghost ph-out" type="button" id="signOut">Гарах</button>
+      </div>
+      <div class="p-grid">
         <div>
           <div class="pstats" id="pStats"></div>
           <div class="section-head" style="padding-top:0">
@@ -1124,6 +1250,7 @@ h1,h2,h3{font-family:var(--display)}
   <section id="viewCart" hidden>
     <div class="wrap pm">
       <a class="link back" href="#home">Дэлгүүр лүү буцах</a>
+      <div id="cartSteps"></div>
       <div class="pm-card">
         <div class="pm-hd">
           <div><span class="pm-kick">Захиалга</span><h1>Захиалгаа баталгаажуулна уу</h1><p class="pm-sub">Нэг алхам үлдлээ. Төлбөр орсноос хойш 12-24 цагийн дотор хүргэнэ.</p></div>
@@ -1214,14 +1341,14 @@ h1,h2,h3{font-family:var(--display)}
       <a class="menu-row" id="adminLink" href="#admin" hidden>Админ</a>
       <button class="menu-row" id="menuSignOut" type="button" hidden>Гарах</button>
     </div>
-    <div class="menu-sec"><div class="mono mute">Худалдаа</div>
+    <div class="menu-sec"><div class="mono mute">Дэлгүүр</div>
+      <a class="menu-row" href="#shop" data-go="shop">Бүх бараа</a>
       <button class="menu-row" id="cartBtn" type="button"><span>Сагс</span><span class="count-pill" id="cartCount">0</span></button>
+      <a class="menu-row" href="#profile">Миний дуртай <span class="count-pill" id="menuFav" hidden>0</span></a>
     </div>
-    <div class="menu-sec"><div class="mono mute">Хуудас</div>
-      <a class="menu-row" href="#shop" data-go="shop">Дэлгүүр</a>
+    <div class="menu-sec"><div class="mono mute">Мэдээлэл</div>
       <a class="menu-row" href="#info" data-go="info">Хүргэлт</a>
       <a class="menu-row" href="#payment">Төлбөр</a>
-      <a class="menu-row" href="#profile">Миний дуртай <span class="count-pill" id="menuFav" hidden>0</span></a>
       <a class="menu-row" href="#help">Тусламж</a>
     </div>
     <div class="menu-sec"><div class="mono mute">Тохиргоо</div>
@@ -1759,7 +1886,7 @@ h1,h2,h3{font-family:var(--display)}
       var im='<img class="bg" src="'+esc(x.image_url)+'" alt="MGSTORE онцлох зар" draggable="false" onload="this.classList.add(\'ok\');this.parentNode.classList.remove(\'sk\')" onerror="this.parentNode.classList.remove(\'sk\')">';
       return (x.link&&/^(https?:\/\/|#)/i.test(x.link))?'<a class="hero-slide s-poster sk" href="'+esc(x.link)+'"'+(/^https?:/i.test(x.link)?' target="_blank" rel="noopener"':'')+'>'+im+'</a>':'<div class="hero-slide s-poster sk">'+im+'</div>';
     });
-    out.push('<a class="hero-slide s-ship" href="#info" data-go="info"><div class="big">12-24</div><div class="hs-in"><span class="hs-kick">Хүргэлт</span><h2 class="hs-t">12-24 цагийн дотор хүргэнэ</h2><p class="hs-p">Төлбөр орсноос хойш хурдан хүргэнэ. Банкны шилжүүлгээр төлнө.</p><span class="hs-cta">Дэлгэрэнгүй</span></div></a>');
+    out.push('<div class="hero-slide s-ship"><div class="big" aria-hidden="true">12–24</div><div class="hs-in"><span class="hs-kick">MGSTORE · Хурдан хүргэлт</span><h2 class="hs-t">Бараагаа 12–24 цагт гартаа</h2><p class="hs-p">Powerbank, чихэвч, цэнэглэгчийг төлбөр орсны дараа шууд хүргэнэ.</p><div class="hs-btns"><a class="hs-cta" href="#shop" data-go="shop">Дэлгүүр үзэх</a><a class="hs-ghost" href="#info" data-go="info">Хүргэлтийн мэдээлэл</a></div><ul class="hs-chips"><li>Банкны шилжүүлгээр төлнө</li><li>Өдөр бүр 09:00–22:00</li></ul></div></div>');
     return out;
   }
   function renderHero(){
@@ -1872,6 +1999,7 @@ h1,h2,h3{font-family:var(--display)}
   function renderCart(){
     var n = cart.reduce(function(s,c){return s+c.qty},0);
     $('#cartCount').textContent = n; $('#menuBadge').textContent = n; $('#menuBadge').hidden = !n; if(typeof updateTabs==='function')updateTabs();
+    var cs=$('#cartSteps'); if(cs&&!cs.firstChild) cs.innerHTML=ckSteps(1);
     $('#subtotal').textContent = fmt(total());
     var shp=n?delivery():0; $('#cartShip').textContent=n?(shp?fmt(shp):'Үнэгүй'):fmt(0); $('#cartTotal').textContent=fmt(total()+shp);
     $('#checkoutBtn').disabled = !n;
@@ -1907,6 +2035,22 @@ h1,h2,h3{font-family:var(--display)}
   }
 
   function quickView(id){if(location.hash==='#product/'+id)renderProduct(id);else location.hash='product/'+id}
+  // Warranty wording: edit this text to match your real warranty policy.
+  var WARRANTY_NOTE='Баталгааны нөхцөл бараа бүрээр өөр байж болно. Үйлдвэрийн согог эсвэл гэмтэлтэй бараа ирсэн бол 90120029 дугаарт залгаж захиалгын кодоо хэлнэ үү — бид шалгаж шийдвэрлэнэ.';
+  function compatOf(p,lines){
+    var t=(lines.join(' ')+' '+(p.conns||[]).join(' ')+' '+p.name).toLowerCase(),out=[];
+    [['iphone','iPhone'],['ipad','iPad'],['android','Android'],['samsung','Samsung'],['type-c','Type-C'],['lightning','Lightning'],['usb-a','USB-A'],['magsafe','MagSafe'],['bluetooth','Bluetooth']].forEach(function(x){if(t.indexOf(x[0])>=0)out.push(x[1])});
+    return out;
+  }
+  function detailSections(p,id,lines){
+    var spec=lines.length?'<ul class="spec-l">'+lines.map(function(x){var m=x.match(/^([^:]{2,30}):\s*(.+)$/);return '<li>'+(m?'<b>'+esc(m[1])+'</b><span>'+esc(m[2])+'</span>':'<span>'+esc(x)+'</span>')+'</li>'}).join('')+'</ul>':'<p class="mute">Үзүүлэлт удахгүй нэмэгдэнэ.</p>';
+    var cp=compatOf(p,lines);
+    var comp=cp.length?'<div class="chips-c">'+cp.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div><p class="mute sm">Барааны үзүүлэлтэд дурдсанаар. Өөр төхөөрөмжид тохирох эсэхийг 90120029 дугаараар лавлана уу.</p>':'<p>Тохирох төхөөрөмжийн мэдээллийг 90120029 дугаараар лавлана уу.</p>';
+    var fee=FREE_SHIP.indexOf(id)>=0?'Үнэгүй':fmt(DELIVERY);
+    var dl='<div class="dl-g"><div><b>Хүргэлтийн төлбөр</b><span>'+fee+'</span></div><div><b>Хугацаа</b><span>Төлбөр орсны дараа 12–24 цагийн дотор</span></div><div><b>Төлбөр</b><span>Банкны шилжүүлэг</span></div><div><b>Дэлгүүр</b><span>Улаанхуаран ТОК center В1 давхар · өдөр бүр 09:00–22:00</span></div></div><p class="mute sm">Асуух зүйл байвал <a class="link" href="#help">Түгээмэл асуулт</a> эсвэл 90120029.</p>';
+    function sec(t,body,open){return '<details class="pp-sec"'+(open?' open':'')+'><summary>'+t+'</summary><div class="pp-sb">'+body+'</div></details>'}
+    return '<div class="pp-secs">'+sec('Үзүүлэлт',spec,true)+sec('Тохирох төхөөрөмж',comp,false)+sec('Баталгаа',('<p>'+esc(WARRANTY_NOTE)+'</p>'),false)+sec('Хүргэлт ба төлбөр',dl,false)+'</div>';
+  }
   function renderProduct(id){
     var p = byId(id), pct = p.old>p.price?Math.round((1-p.price/p.old)*100):0;
     var same = PRODUCTS.filter(function(x){return x.id!==id&&(x.cat||'Бусад')===(p.cat||'Бусад')});
@@ -1931,8 +2075,7 @@ h1,h2,h3{font-family:var(--display)}
       (p.conns&&p.conns.length?'<div class="pp-opt"><div class="mono mute">Холбогч</div><div class="sw">'+p.conns.map(function(c,i){return '<button type="button" data-cn="'+i+'" aria-pressed="'+(i===0)+'">'+esc(c)+'</button>'}).join('')+'</div></div>':'')+
       '<div class="pp-act"><div class="qty"><button type="button" id="qvDec" aria-label="Багасгах" data-tip="Багасгах">&minus;</button><output id="qvQty">1</output><button type="button" id="qvInc" aria-label="Нэмэх" data-tip="Нэмэх">+</button></div>'+
       '<div class="pp-btns"><button class="btn" type="button" id="qvAdd">Сагсанд нэмэх</button><button class="btn ghost" type="button" id="qvNow">Шууд захиалах</button></div></div>'+
-      (lines.length?'<ul class="pp-spec">'+lines.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+
-      '<div class="pp-notes"><div><b>Хүргэлт</b><span class="mute">'+(FREE_SHIP.indexOf(id)>=0?'Үнэгүй, ':fmt(DELIVERY)+', ')+'12-24 цагийн дотор</span></div><div><b>Төлбөр</b><span class="mute">Банкаар шилжүүлнэ</span></div><div><b>Тусламж</b><span class="mute">90120029 · 09:00–22:00 · <a class="link" href="#help">Түгээмэл асуулт</a></span></div></div>'+
+      detailSections(p,id,lines)+
       '</div></div><section class="rev" id="revBox"></section>'+
       (rel.length?'<section class="pp-rel"><h2>Төстэй бараа</h2><div class="grid">'+rel.map(cardHtml).join('')+'</div></section>':'')+recentSec(id);
     var bk=$('[data-back]');if(bk)bk.onclick=function(e){if(appNav>1){e.preventDefault();history.back()}};
@@ -2163,6 +2306,13 @@ h1,h2,h3{font-family:var(--display)}
     CK={lines:lines.map(function(c){return {id:c.id,qty:c.qty,opt:c.opt||''}}),inst:!!inst}; CKDONE=null; CKON=false;
     if(location.hash==='#checkout') renderCheckout(); else location.hash='checkout';
   }
+  function ckSteps(n){
+    var L=['Сагс','Хүргэлт','Төлбөр','Баталгаажуулалт'];
+    return '<ol class="cks" aria-label="Захиалгын алхам">'+L.map(function(x,i){
+      var k=i+1,c=k<n?'done':k===n?'cur':'';
+      return '<li class="'+c+'"'+(k===n?' aria-current="step"':'')+'><i>'+(k<n?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':k)+'</i><span>'+x+'</span></li>';
+    }).join('')+'</ol>';
+  }
   function renderCheckout(){
     var box=$('#checkoutPage'); CKON=true;
     if(CKDONE){box.innerHTML=CKDONE;return}
@@ -2170,14 +2320,14 @@ h1,h2,h3{font-family:var(--display)}
     if(!lines.length){location.hash='cart';return}
     var dlv=delivery(lines), sum=lines.reduce(function(a,c){return a+byId(c.id).price*c.qty},0), sv=store.get('mg_addr',{})||{};
     var rows=lines.map(function(c){var p=byId(c.id);return '<div class="ck-line"><div class="ph">'+linePic(c,p)+'</div><div>'+esc(p.name)+'<small>'+(c.opt?esc(c.opt)+' · ':'')+c.qty+' ш</small></div><span class="mono">'+fmt(p.price*c.qty)+'</span></div>'}).join('');
-    box.innerHTML='<a class="back" href="#cart">&larr; Сагс руу буцах</a><h1>Захиалга өгөх</h1>'+
+    box.innerHTML='<a class="back" href="#cart">&larr; Сагс руу буцах</a>'+ckSteps(2)+'<h1>Захиалга өгөх</h1>'+
       '<form id="coForm" novalidate><div class="cp-grid"><div>'+
-        '<section class="ck-sec"><h2><span class="ck-n">1</span>Хүргэлтийн хаяг</h2>'+savedAddrHtml()+
+        '<section class="ck-sec"><h2><span class="ck-n">2</span>Хүргэлтийн хаяг</h2>'+savedAddrHtml()+
           '<div class="two"><div class="field"><label for="cName">Бүтэн нэр</label><input id="cName" value="'+esc(sv.name||user.name||'')+'" autocomplete="name"></div>'+
           '<div class="field"><label for="cPhone">Утас</label><input id="cPhone" type="tel" inputmode="tel" value="'+esc(sv.phone||'')+'" autocomplete="tel"></div></div>'+
           '<div class="field"><label for="cCity">Хот / аймаг</label><input id="cCity" value="'+esc(sv.city||'')+'" autocomplete="address-level2"></div>'+
           '<div class="field" style="margin-bottom:0"><label for="cAddr">Хүргэлтийн хаяг</label><input id="cAddr" value="'+esc(sv.address||'')+'" autocomplete="street-address" placeholder="Дүүрэг, хороо, байр, тоот"></div></section>'+
-        '<section class="ck-sec"><h2><span class="ck-n">2</span>Төлбөр</h2>'+
+        '<section class="ck-sec"><h2><span class="ck-n">3</span>Төлбөр</h2>'+
           '<p class="mute" style="margin:0 0 4px">Банкны шилжүүлгээр төлнө. Захиалга илгээсний дараа гарах кодоо гүйлгээний утга дээр бичнэ.</p>'+
           '<div class="pay"><div class="mono mute">Банкны шилжүүлэг</div>'+
           '<div class="pay-row"><span class="mute">Данс</span><span class="mono">'+BANK.acct+'</span><button class="link" type="button" data-tip="Хуулж авах" data-copy="'+BANK.acct+'">Хуулах</button></div>'+
@@ -2202,7 +2352,7 @@ h1,h2,h3{font-family:var(--display)}
         store.set('mg_addr',info);saveAddr(info);
         if(!inst){cart=[]; saveCart(); renderCart();} openOrder=order.id; CK=null;
         var o={id:order.id,total:amount,items:items};
-        CKDONE='<div class="ck-done"><div class="ck-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
+        CKDONE='<div class="ck-done">'+ckSteps(3)+'<div class="ck-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>'+
           '<h1>Захиалга илгээгдлээ</h1><p class="mute" style="margin:0">Захиалгаа баталгаажуулахын тулд дүнг бүтнээр нь шилжүүлнэ үү. Төлбөр орж ирснээс хойш 12-24 цагийн дотор хүргэнэ.</p>'+
           notifyCard()+payRef(o)+
           '<div class="pay"><div class="mono mute">Банкны шилжүүлэг</div><div class="pay-row"><span class="mute">Данс</span><span class="mono">'+BANK.acct+'</span><button class="link" type="button" data-tip="Хуулж авах" data-copy="'+BANK.acct+'">Хуулах</button></div><div class="pay-row"><span class="mute">Нэр</span><span>'+esc(BANK.name)+'</span></div></div>'+
